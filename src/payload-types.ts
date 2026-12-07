@@ -632,6 +632,7 @@ export interface Home {
   script?: string | null;
   h1a?: string | null;
   h1b?: string | null;
+  h1Rotate?: string | null;
   lede?: string | null;
   start?: string | null;
   see?: string | null;
@@ -718,7 +719,7 @@ export interface SiteSetting {
   whatsappMessage?: string | null;
   ruc?: string | null;
   /**
-   * Shown next to the headline. Leave empty to keep the current photo.
+   * Shown next to the headline. Use a photo with the background removed (PNG or WebP). Leave empty to keep the current one.
    */
   heroPhoto?: (number | null) | Media;
   /**
@@ -746,6 +747,7 @@ export interface HomeSelect<T extends boolean = true> {
   script?: T;
   h1a?: T;
   h1b?: T;
+  h1Rotate?: T;
   lede?: T;
   start?: T;
   see?: T;

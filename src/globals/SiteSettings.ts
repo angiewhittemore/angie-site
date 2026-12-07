@@ -45,7 +45,7 @@ export const SiteSettings: GlobalConfig = {
               ],
             },
             { name: 'ruc', label: 'RUC line', type: 'text' },
-            { name: 'heroPhoto', label: 'Top photo (close-up)', type: 'upload', relationTo: 'media', admin: { description: 'Shown next to the headline. Leave empty to keep the current photo.' } },
+            { name: 'heroPhoto', label: 'Top photo (close-up)', type: 'upload', relationTo: 'media', admin: { description: 'Shown next to the headline. Use a photo with the background removed (PNG or WebP). Leave empty to keep the current one.' } },
             { name: 'aboutPhoto', label: 'About photo', type: 'upload', relationTo: 'media', admin: { description: 'Leave empty to keep the current photo.' } },
           ],
         },

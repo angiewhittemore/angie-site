@@ -20,6 +20,12 @@ export const homeFields = [
  },
  {
   "tab": "Hero",
+  "name": "h1Rotate",
+  "label": "Headline, rotating endings (one per line)",
+  "long": true
+ },
+ {
+  "tab": "Hero",
   "name": "lede",
   "label": "Intro paragraph",
   "long": true

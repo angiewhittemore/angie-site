@@ -28,6 +28,20 @@ export function renderHome(site: Site, noindex: boolean) {
 
   for (const f of homeFields) html = fill(html, f.name, h[f.name] ?? '')
 
+  // Rotating headline ending, one phrase per line in the admin.
+  const words = String(h.h1Rotate || '').split('\n').map((w) => w.trim()).filter(Boolean)
+  if (words.length) {
+    html = html.replace(
+      /(<span data-t="h1b">[\s\S]*?<\/span>)(<\/h1>)/,
+      (_m, b, end) =>
+        `${b}<span class="rot"><span class="rw" data-words="${esc(JSON.stringify(words))}">${esc(words[0])}</span></span>${end}`,
+    )
+    html = html.replace(
+      '</body>',
+      `<script>(function(){var el=document.querySelector('.rw');if(!el)return;var w=JSON.parse(el.dataset.words),i=0;if(w.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(function(){el.classList.add('out');setTimeout(function(){i=(i+1)%w.length;el.textContent=w[i];el.classList.remove('out');el.classList.add('in');requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.remove('in')})})},380)},2800)})();</script>\n</body>`,
+    )
+  }
+
   // Services: homepage cards, two per row along the flight axis.
   const cards = site.services.filter((s) => s.onHomepage)
   let rows = ''
@@ -63,10 +77,10 @@ export function renderHome(site: Site, noindex: boolean) {
   ).join('')
 
   // Close-up photo beside the headline.
-  const heroImg = esc(mediaUrl(st.heroPhoto) || '/angie.jpg')
+  const heroImg = esc(mediaUrl(st.heroPhoto) || '/angie-cutout.webp')
   html = html.replace(
     '<section class="hero gut">\n      <div class="in">',
-    `<section class="hero gut has-me">\n      <figure class="hero-me"><img src="${heroImg}" alt="Angie Whittemore" width="640" height="804" fetchpriority="high"></figure>\n      <div class="in">`,
+    `<section class="hero gut has-me">\n      <figure class="hero-me"><img src="${heroImg}" alt="Angie Whittemore" width="800" height="1005" fetchpriority="high"></figure>\n      <div class="in">`,
   )
 
   // Testimonials and credits, after About.
