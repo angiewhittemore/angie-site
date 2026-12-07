@@ -1,0 +1,38 @@
+/* angie admin theme */
+@font-face {
+  font-family: 'Helvena';
+  src: url('/fonts/Helvena-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+
+:root {
+  --theme-success-500: #b84a72;
+  --theme-success-600: #9c3a60;
+  --theme-success-400: #c86a8c;
+  --theme-success-100: #f6e4ea;
+  --theme-success-50: #fbf1f4;
+}
+
+html[data-theme='light'] {
+  --theme-elevation-0: #ffffff;
+  --theme-elevation-50: #fbf6f8;
+  --theme-elevation-100: #f6e4ea;
+  --theme-elevation-800: #3a0d22;
+  --theme-elevation-1000: #1c0611;
+  --theme-text: #2a0a19;
+}
+
+.btn--style-primary {
+  background-color: #b84a72 !important;
+  border-color: #b84a72 !important;
+  color: #fff !important;
+  &:hover,
+  &:focus-visible {
+    background-color: #9c3a60 !important;
+  }
+}
+
+a:not(.btn):hover {
+  color: #b84a72;
+}

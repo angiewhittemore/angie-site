@@ -67,8 +67,10 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    services: Service;
+    projects: Project;
     media: Media;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,8 +78,10 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    services: ServicesSelect<false> | ServicesSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -86,10 +90,16 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
-  locale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'es') | ('en' | 'es')[];
+  globals: {
+    home: Home;
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    home: HomeSelect<false> | HomeSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
+  locale: 'en' | 'es';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -116,6 +126,118 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * Each service has its own page at /services/<slug>. Switch the language at the top right to edit the Spanish version.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: number;
+  title: string;
+  /**
+   * English web address, e.g. websites
+   */
+  slug: string;
+  /**
+   * Used for the Spanish page, e.g. diseno-web
+   */
+  slugEs?: string | null;
+  icon: 'web' | 'seo' | 're' | 'social' | 'ai' | 'host' | 'mail' | 'cam' | 'travel';
+  /**
+   * One short line under the name in the Services menu.
+   */
+  menuBlurb?: string | null;
+  onHomepage?: boolean | null;
+  /**
+   * Lower numbers come first.
+   */
+  order?: number | null;
+  homeBlurb?: string | null;
+  h1: string;
+  /**
+   * Also used as the Google description.
+   */
+  lede: string;
+  get?:
+    | {
+        itemTitle: string;
+        itemText: string;
+        id?: string | null;
+      }[]
+    | null;
+  steps?:
+    | {
+        stepTitle: string;
+        stepText: string;
+        id?: string | null;
+      }[]
+    | null;
+  showWork?: boolean | null;
+  /**
+   * e.g. From $200 a month, or Priced for your project
+   */
+  priceLabel?: string | null;
+  priceNote?: string | null;
+  faq?:
+    | {
+        q: string;
+        a: string;
+        id?: string | null;
+      }[]
+    | null;
+  related?: (number | Service)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Sites shown in the MacBook on the homepage, in this order.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects".
+ */
+export interface Project {
+  id: number;
+  name: string;
+  url: string;
+  order?: number | null;
+  location?: string | null;
+  description?: string | null;
+  tags?:
+    | {
+        tag: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * A tall full-page screenshot, about 900 px wide. Scrolls inside the MacBook.
+   */
+  screenshot?: (number | null) | Media;
+  /**
+   * Used when no screenshot is uploaded above.
+   */
+  image?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt: string;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -145,24 +267,6 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -186,12 +290,20 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'services';
+        value: number | Service;
+      } | null)
+    | ({
+        relationTo: 'projects';
+        value: number | Project;
       } | null)
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -237,6 +349,87 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services_select".
+ */
+export interface ServicesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  slugEs?: T;
+  icon?: T;
+  menuBlurb?: T;
+  onHomepage?: T;
+  order?: T;
+  homeBlurb?: T;
+  h1?: T;
+  lede?: T;
+  get?:
+    | T
+    | {
+        itemTitle?: T;
+        itemText?: T;
+        id?: T;
+      };
+  steps?:
+    | T
+    | {
+        stepTitle?: T;
+        stepText?: T;
+        id?: T;
+      };
+  showWork?: T;
+  priceLabel?: T;
+  priceNote?: T;
+  faq?:
+    | T
+    | {
+        q?: T;
+        a?: T;
+        id?: T;
+      };
+  related?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects_select".
+ */
+export interface ProjectsSelect<T extends boolean = true> {
+  name?: T;
+  url?: T;
+  order?: T;
+  location?: T;
+  description?: T;
+  tags?:
+    | T
+    | {
+        tag?: T;
+        id?: T;
+      };
+  screenshot?: T;
+  image?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -257,23 +450,6 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  _objectKey?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -314,6 +490,202 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Every text on the homepage. Switch the language at the top right for Spanish. Services and Work have their own sections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home".
+ */
+export interface Home {
+  id: number;
+  script?: string | null;
+  h1a?: string | null;
+  h1b?: string | null;
+  lede?: string | null;
+  start?: string | null;
+  see?: string | null;
+  cue?: string | null;
+  nWork?: string | null;
+  nServices?: string | null;
+  nAbout?: string | null;
+  ask?: string | null;
+  svcH?: string | null;
+  more?: string | null;
+  wK?: string | null;
+  wH?: string | null;
+  wP?: string | null;
+  visit?: string | null;
+  aH?: string | null;
+  aP?: string | null;
+  meC?: string | null;
+  r1?: string | null;
+  r1p?: string | null;
+  r2?: string | null;
+  r2p?: string | null;
+  r3?: string | null;
+  r3p?: string | null;
+  r4?: string | null;
+  r4p?: string | null;
+  fH?: string | null;
+  fP?: string | null;
+  fB?: string | null;
+  eH?: string | null;
+  eP?: string | null;
+  eB?: string | null;
+  eOr?: string | null;
+  fSc?: string | null;
+  fBlurb?: string | null;
+  fH1?: string | null;
+  fH2?: string | null;
+  fL1?: string | null;
+  fL2?: string | null;
+  fL3?: string | null;
+  fH3?: string | null;
+  fMail?: string | null;
+  fWa?: string | null;
+  fBase?: string | null;
+  fBv?: string | null;
+  fPay?: string | null;
+  fPv?: string | null;
+  fCopy?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  /**
+   * Buttons, links, logo
+   */
+  colorAccent?: string | null;
+  /**
+   * Buttons when pressed
+   */
+  colorAccentDark?: string | null;
+  /**
+   * Dark text and footer
+   */
+  colorInk?: string | null;
+  /**
+   * Soft backgrounds
+   */
+  colorBlush?: string | null;
+  email: string;
+  /**
+   * Digits only, with country code, e.g. 50768120647
+   */
+  whatsapp?: string | null;
+  whatsappDisplay?: string | null;
+  /**
+   * Pre-filled text when someone taps WhatsApp
+   */
+  whatsappMessage?: string | null;
+  ruc?: string | null;
+  /**
+   * Leave empty to keep the current photo.
+   */
+  aboutPhoto?: (number | null) | Media;
+  facebook?: string | null;
+  instagram?: string | null;
+  linkedin?: string | null;
+  x?: string | null;
+  /**
+   * Leave off until the site is live at angiewhittemore.com. Preview addresses are always hidden from Google.
+   */
+  allowIndexing?: boolean | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home_select".
+ */
+export interface HomeSelect<T extends boolean = true> {
+  script?: T;
+  h1a?: T;
+  h1b?: T;
+  lede?: T;
+  start?: T;
+  see?: T;
+  cue?: T;
+  nWork?: T;
+  nServices?: T;
+  nAbout?: T;
+  ask?: T;
+  svcH?: T;
+  more?: T;
+  wK?: T;
+  wH?: T;
+  wP?: T;
+  visit?: T;
+  aH?: T;
+  aP?: T;
+  meC?: T;
+  r1?: T;
+  r1p?: T;
+  r2?: T;
+  r2p?: T;
+  r3?: T;
+  r3p?: T;
+  r4?: T;
+  r4p?: T;
+  fH?: T;
+  fP?: T;
+  fB?: T;
+  eH?: T;
+  eP?: T;
+  eB?: T;
+  eOr?: T;
+  fSc?: T;
+  fBlurb?: T;
+  fH1?: T;
+  fH2?: T;
+  fL1?: T;
+  fL2?: T;
+  fL3?: T;
+  fH3?: T;
+  fMail?: T;
+  fWa?: T;
+  fBase?: T;
+  fBv?: T;
+  fPay?: T;
+  fPv?: T;
+  fCopy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  colorAccent?: T;
+  colorAccentDark?: T;
+  colorInk?: T;
+  colorBlush?: T;
+  email?: T;
+  whatsapp?: T;
+  whatsappDisplay?: T;
+  whatsappMessage?: T;
+  ruc?: T;
+  aboutPhoto?: T;
+  facebook?: T;
+  instagram?: T;
+  linkedin?: T;
+  x?: T;
+  allowIndexing?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -10,6 +10,10 @@ import { r2Storage } from '@payloadcms/storage-r2'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { Services } from './collections/Services'
+import { Projects } from './collections/Projects'
+import { Home } from './globals/Home'
+import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -62,13 +66,32 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    meta: {
+      titleSuffix: ' | angie',
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }],
+    },
+    components: {
+      graphics: {
+        Logo: '/components/AdminLogo#AdminLogo',
+        Icon: '/components/AdminLogo#AdminIcon',
+      },
+    },
+  },
+  localization: {
+    locales: [
+      { label: 'English', code: 'en' },
+      { label: 'Español', code: 'es' },
+    ],
+    defaultLocale: 'en',
+    fallback: true,
   },
   auth: {
     // Cloudflare Workers caps PBKDF2 at 100,000 iterations; Payload's default
     // (600,000) fails there with InvalidConfiguration on sign-up and login.
     passwordHashIterations: 100000,
   },
-  collections: [Users, Media],
+  collections: [Services, Projects, Media, Users],
+  globals: [Home, SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
