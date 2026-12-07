@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
   // Read more: https://opennext.js.org/cloudflare/howtos/workerd
   serverExternalPackages: ['jose', 'pg-cloudflare'],
 
+  // One build worker: parallel workers each start a local Workers runtime
+  // for the D1/R2 bindings and collide on its SQLite state (SQLITE_BUSY).
+  experimental: {
+    cpus: 1,
+  },
+
   // Your Next.js config here
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
