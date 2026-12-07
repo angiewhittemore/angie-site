@@ -8,7 +8,7 @@ export const Home: GlobalConfig = {
   label: 'Homepage',
   admin: {
     group: 'Website',
-    description: 'Every text on the homepage. Switch the language at the top right for Spanish. Services and Work have their own sections.',
+    description: 'Every text on the homepage. Switch the language at the top right for Spanish. Services and Work have their own sections. To highlight a word: [word] puts it in a blue box, *word* makes it italic, **word** makes it bold, __word__ underlines it.',
   },
   access: { read: () => true },
   fields: [

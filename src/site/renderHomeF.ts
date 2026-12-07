@@ -16,6 +16,15 @@ import {
 /* Design F (Angie, 2026-12-07): Linen Cream 60%, Deep Black 30%, Psychedelic Blue 10%.
    Cream sections: hero, results, work, about, pricing, closing. Black: story, services, reviews, footer. */
 
+// Keyword markup Angie can type in the admin: [word] blue box, *word* italic serif,
+// **word** bold, __word__ underline. Runs on already-escaped text.
+export const rich = (x: string) =>
+  x
+    .replace(/\[([^\]\n]+)\]/g, '<mark>$1</mark>')
+    .replace(/(<mark>[^<]*<\/mark>)([,.;:!?]+)/g, '<span class="nw">$1$2</span>')
+    .replace(/\*\*([^*\n]+)\*\*/g, '<b class="kb">$1</b>')
+    .replace(/\*([^*\n]+)\*/g, '<em class="ke">$1</em>')
+    .replace(/__([^_\n]+)__/g, '<u class="ku">$1</u>')
 const two = (n: number) => String(n).padStart(2, '0')
 const ARROW = '<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -46,9 +55,10 @@ export function renderHomeF(site: Site, noindex: boolean) {
   const { home: h, settings: st, locale: l } = site
   const u = UI[l]
   const t = (k: string) => esc(h[k] ?? '')
-  const T = (k: string, tag = 'span', attrs = '') => `<${tag} data-t="${k}"${attrs}>${t(k)}</${tag}>`
+  const r = (k: string) => rich(t(k))
+  const T = (k: string, tag = 'span', attrs = '') => `<${tag} data-t="${k}"${attrs}>${r(k)}</${tag}>`
   const head2 = (kick: string, a: string, b: string, id: string, extra = '') =>
-    `<header class="sh">${T(kick, 'p', ' class="kick"')}<h2 id="${id}">${t(a)} <em>${t(b)}</em></h2>${extra}</header>`
+    `<header class="sh">${T(kick, 'p', ' class="kick"')}<h2 id="${id}">${r(a)} <em>${r(b).replace(/<\/?em>/g, '')}</em></h2>${extra}</header>`
 
   const title = st.seoTitle || 'Angie Whittemore'
   const desc = st.seoDescription || ''
@@ -58,7 +68,7 @@ export function renderHomeF(site: Site, noindex: boolean) {
   // Hero: rotating endings, one per line in the admin.
   const words = String(h.h1Rotate || '').split('\n').map((w: string) => w.trim()).filter(Boolean)
   const rot = words.length
-    ? `<span class="rot"><em class="rw" data-words="${esc(JSON.stringify(words))}">${esc(words[0])}</em></span>`
+    ? `<span class="rot"><span class="rw" data-words="${esc(JSON.stringify(words.map((w: string) => rich(esc(w)))))}">${rich(esc(words[0]))}</span></span>`
     : ''
   const chipSvc = site.services.filter((s) => s.onHomepage).slice(0, 5)
   const chips =
@@ -183,8 +193,8 @@ export function renderHomeF(site: Site, noindex: boolean) {
 <link rel="preload" href="/fonts/Helvena-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/site.css?v=11">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/site.css?v=12">
 ${themeStyle(st)}
 <style>${homeFCss}</style>
 ${headLinks(enUrl, esUrl, l, noindex)}
@@ -269,7 +279,7 @@ ${headLinks(enUrl, esUrl, l, noindex)}
   <div class="wrap ab">
     <figure class="me"><img src="${aboutImg}" alt="${aboutAlt}" width="675" height="844" loading="lazy"><figcaption><b>Angie Whittemore</b>${T('meC')}</figcaption></figure>
     <div class="ab-t">
-      <h2 id="ab-h" data-t="aH">${t('aH')}</h2>
+      <h2 id="ab-h" data-t="aH">${r('aH')}</h2>
       ${T('aP', 'p', ' class="sp"')}
       <ul class="rs">${reasons}</ul>
     </div>
@@ -281,7 +291,7 @@ ${reviews}
 ${pricing}
 
 <section class="sec dark ft-band" aria-labelledby="fd-h">
-  <div class="wrap fb"><div><h2 id="fd-h" data-t="fH">${t('fH')}</h2>${T('fP', 'p')}</div><a class="btn line light" href="https://findable.travel" rel="noopener" data-t="fB">${t('fB')}</a></div>
+  <div class="wrap fb"><div><h2 id="fd-h" data-t="fH">${r('fH')}</h2>${T('fP', 'p')}</div><a class="btn line light" href="https://findable.travel" rel="noopener" data-t="fB">${t('fB')}</a></div>
 </section>
 
 <section class="sec cream end" id="ask" aria-labelledby="end-h">
@@ -306,7 +316,7 @@ ${menuScript(site)}<script src="/site.js?v=12"></script>
 const HOME_JS = `(function(){
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var el=document.querySelector('.rw');
-if(el&&!rm){var w=JSON.parse(el.dataset.words),i=0;if(w.length>1)setInterval(function(){el.classList.add('out');setTimeout(function(){i=(i+1)%w.length;el.textContent=w[i];el.classList.remove('out');el.classList.add('in');requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.remove('in')})})},380)},2800)}
+if(el&&!rm){var w=JSON.parse(el.dataset.words),i=0;if(w.length>1)setInterval(function(){el.classList.add('out');setTimeout(function(){i=(i+1)%w.length;el.innerHTML=w[i];el.classList.remove('out');el.classList.add('in');requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.remove('in')})})},380)},2800)}
 var qf=document.querySelector('.qf');
 if(qf){qf.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true')});
 qf.addEventListener('submit',function(e){e.preventDefault();var s=[].slice.call(qf.querySelectorAll('.chip[aria-pressed=true]')).map(function(c){return c.dataset.v});if(window.ANGIE)ANGIE.openContact({services:s,other:!!qf.querySelector('.chip[data-other][aria-pressed=true]'),message:qf.querySelector('textarea').value})})}
