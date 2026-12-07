@@ -76,11 +76,12 @@ export function renderHome(site: Site, noindex: boolean) {
     (p, i) => `<li><button type="button" data-i="${i}"${i ? '' : ' aria-current="true"'}><span>${two(i + 1)}</span>${esc(p.name)}<i></i></button></li>`,
   ).join('')
 
-  // Close-up photo beside the headline.
-  const heroImg = esc(mediaUrl(st.heroPhoto) || '/angie-cutout.webp')
-  html = html.replace(
+  // Close-up photo beside the headline, only when one is uploaded in Settings.
+  const heroUrl = mediaUrl(st.heroPhoto)
+  const heroImg = esc(heroUrl || '')
+  if (heroUrl) html = html.replace(
     '<section class="hero gut">\n      <div class="in">',
-    `<section class="hero gut has-me">\n      <figure class="hero-me"><img src="${heroImg}" alt="Angie Whittemore" width="1100" height="1184" fetchpriority="high"></figure>\n      <div class="in">`,
+    `<section class="hero gut has-me">\n      <figure class="hero-me"><img src="${heroImg}" alt="Angie Whittemore" fetchpriority="high"></figure>\n      <div class="in">`,
   )
 
   // About photo: Angie at the Bocas del Toro booth, Expoturismo.
