@@ -63,6 +63,11 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
+  auth: {
+    // Cloudflare Workers caps PBKDF2 at 100,000 iterations; Payload's default
+    // (600,000) fails there with InvalidConfiguration on sign-up and login.
+    passwordHashIterations: 100000,
+  },
   collections: [Users, Media],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
