@@ -83,6 +83,12 @@ export function renderHome(site: Site, noindex: boolean) {
     `<section class="hero gut has-me">\n      <figure class="hero-me"><img src="${heroImg}" alt="Angie Whittemore" width="800" height="1005" fetchpriority="high"></figure>\n      <div class="in">`,
   )
 
+  // About photo: Angie at the Bocas del Toro booth, Expoturismo.
+  html = html.replace(
+    '<img src="{{ABOUT_IMG}}" alt="Angie Whittemore" width="640" height="804" loading="lazy">',
+    `<img src="{{ABOUT_IMG}}" alt="${l === 'es' ? 'Angie Whittemore en el stand de Bocas del Toro en Expoturismo' : 'Angie Whittemore at the Bocas del Toro booth at Expoturismo'}" width="675" height="844" loading="lazy" style="object-position:30% 30%">`,
+  )
+
   // Testimonials and credits, after About.
   const T = site.testimonials
   if (T.length) {
@@ -113,7 +119,7 @@ export function renderHome(site: Site, noindex: boolean) {
     DESCRIPTION: esc(desc),
     WA_LINK: esc(waLink(st)),
     EMAIL: esc(st.email),
-    ABOUT_IMG: esc(mediaUrl(st.aboutPhoto) || '/angie.jpg'),
+    ABOUT_IMG: esc(mediaUrl(st.aboutPhoto) || '/angie-expoturismo.jpg'),
     THEME: themeStyle(st) + '\n' + `<style>${homeExtraCss}</style>` + '\n' + headLinks(enUrl, esUrl, l, noindex),
     SERVICES_JS: menuScript(site),
   }
