@@ -9,6 +9,7 @@ import * as migration_20261207_104731_testimonials_and_hero_photo from './202612
 import * as migration_20261207_105000_testimonials_content from './20261207_105000_testimonials_content';
 import * as migration_20261207_131006_hero_rotating_headline from './20261207_131006_hero_rotating_headline';
 import * as migration_20261207_131500_hero_headline_content from './20261207_131500_hero_headline_content';
+import * as migration_20261207_153000_more_testimonials from './20261207_153000_more_testimonials';
 import * as migration_20261207_140500_about_photo_caption from './20261207_140500_about_photo_caption';
 
 export const migrations = [
@@ -71,5 +72,10 @@ export const migrations = [
     up: migration_20261207_140500_about_photo_caption.up,
     down: migration_20261207_140500_about_photo_caption.down,
     name: '20261207_140500_about_photo_caption',
+  },
+  {
+    up: migration_20261207_153000_more_testimonials.up,
+    down: migration_20261207_153000_more_testimonials.down,
+    name: '20261207_153000_more_testimonials',
   },
 ];
