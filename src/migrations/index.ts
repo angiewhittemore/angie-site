@@ -1,5 +1,3 @@
-import * as migration_20261207_183000_keyword_highlights from './20261207_183000_keyword_highlights';
-import * as migration_20261207_174500_design_f_content from './20261207_174500_design_f_content';
 import * as migration_20260918_151419_initial from './20260918_151419_initial';
 import * as migration_20261207_040417_content_model from './20261207_040417_content_model';
 import * as migration_20261207_041000_seed_content from './20261207_041000_seed_content';
@@ -15,6 +13,9 @@ import * as migration_20261207_140500_about_photo_caption from './20261207_14050
 import * as migration_20261207_153000_more_testimonials from './20261207_153000_more_testimonials';
 import * as migration_20261207_153500_reviews_say_angie from './20261207_153500_reviews_say_angie';
 import * as migration_20261207_173824_home_f_fields from './20261207_173824_home_f_fields';
+import * as migration_20261207_174500_design_f_content from './20261207_174500_design_f_content';
+import * as migration_20261207_183000_keyword_highlights from './20261207_183000_keyword_highlights';
+import * as migration_20261207_183652_home_tags from './20261207_183652_home_tags';
 
 export const migrations = [
   {
@@ -90,7 +91,7 @@ export const migrations = [
   {
     up: migration_20261207_173824_home_f_fields.up,
     down: migration_20261207_173824_home_f_fields.down,
-    name: '20261207_173824_home_f_fields'
+    name: '20261207_173824_home_f_fields',
   },
   {
     up: migration_20261207_174500_design_f_content.up,
@@ -101,5 +102,10 @@ export const migrations = [
     up: migration_20261207_183000_keyword_highlights.up,
     down: migration_20261207_183000_keyword_highlights.down,
     name: '20261207_183000_keyword_highlights',
+  },
+  {
+    up: migration_20261207_183652_home_tags.up,
+    down: migration_20261207_183652_home_tags.down,
+    name: '20261207_183652_home_tags'
   },
 ];

@@ -74,7 +74,7 @@ export function renderHomeF(site: Site, noindex: boolean) {
   const chips =
     chipSvc.map((s, i) => `<button type="button" class="chip" aria-pressed="${i ? 'false' : 'true'}" data-v="${esc(s.title)}">${esc(s.title)}</button>`).join('') +
     `<button type="button" class="chip" aria-pressed="false" data-v="${t('qOther')}" data-other>${t('qOther')}</button>`
-  const trust = String(h.trustL || '').split('\n').map((x: string) => x.trim()).filter(Boolean).map((x: string) => `<li>${esc(x)}</li>`).join('')
+  const tags = String(h.h1Tags || '').split('\n').map((x: string) => x.trim()).filter(Boolean).map((x: string) => `<li class="tag2">${esc(x)}</li>`).join('')
 
   // Scroll story: four steps beside one browser that builds itself.
   const sx = u.stage
@@ -193,8 +193,8 @@ export function renderHomeF(site: Site, noindex: boolean) {
 <link rel="preload" href="/fonts/Helvena-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/site.css?v=13">
 ${themeStyle(st)}
 <style>${homeFCss}</style>
 ${headLinks(enUrl, esUrl, l, noindex)}
@@ -221,7 +221,7 @@ ${headLinks(enUrl, esUrl, l, noindex)}
 <section class="sec cream hero" id="main">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="pill"><i></i>${T('h1a')}</p>
+      <ul class="pills"><li class="pill"><i></i>${T('h1a')}</li>${tags}</ul>
       <h1>${T('h1b')} ${rot}</h1>
       ${T('lede', 'p', ' class="lede"')}
       <div class="ctas"><a class="btn lg" href="#ask" data-contact data-t="start">${t('start')}</a><a class="btn line lg" href="#work" data-t="see">${t('see')}</a></div>
@@ -235,7 +235,6 @@ ${headLinks(enUrl, esUrl, l, noindex)}
       <button type="submit" class="btn lg wide" data-t="qGo">${t('qGo')}</button>
     </form>
   </div>
-  ${trust ? `<div class="wrap trust"><p>${t('trustK')}</p><ul>${trust}</ul></div>` : ''}
 </section>
 
 <section class="sec dark story" id="how" aria-labelledby="st-h">

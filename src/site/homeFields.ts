@@ -3,7 +3,7 @@ export const homeFields = [
  {
   "tab": "Hero",
   "name": "script",
-  "label": "Script line (handwritten)",
+  "label": "Tagline (Just ask me.)",
   "long": false
  },
  {
@@ -11,6 +11,12 @@ export const homeFields = [
   "name": "h1a",
   "label": "Headline, line 1",
   "long": false
+ },
+ {
+  "tab": "Hero",
+  "name": "h1Tags",
+  "label": "Industry pills next to the greeting (one per line)",
+  "long": true
  },
  {
   "tab": "Hero",

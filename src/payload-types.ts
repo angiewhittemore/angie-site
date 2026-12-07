@@ -622,7 +622,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Every text on the homepage. Switch the language at the top right for Spanish. Services and Work have their own sections.
+ * Every text on the homepage. Switch the language at the top right for Spanish. Services and Work have their own sections. To highlight a word: [word] puts it in a blue box, *word* makes it italic, **word** makes it bold, __word__ underlines it.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home".
@@ -631,6 +631,7 @@ export interface Home {
   id: number;
   script?: string | null;
   h1a?: string | null;
+  h1Tags?: string | null;
   h1b?: string | null;
   h1Rotate?: string | null;
   lede?: string | null;
@@ -786,6 +787,7 @@ export interface SiteSetting {
 export interface HomeSelect<T extends boolean = true> {
   script?: T;
   h1a?: T;
+  h1Tags?: T;
   h1b?: T;
   h1Rotate?: T;
   lede?: T;

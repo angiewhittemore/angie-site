@@ -144,8 +144,8 @@ ${headLinks(enUrl, esUrl, l, noindex)}
 <meta property="og:description" content="${esc(s.lede)}">
 <meta property="og:url" content="${url}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/site.css?v=13">
 <style>${serviceCss}</style>
 ${themeStyle(st)}
 <script type="application/ld+json">${jsonScript(ld)}</script>
