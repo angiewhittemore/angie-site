@@ -29,7 +29,7 @@ export async function serviceRoute(req: Request, locale: Locale, slug: string) {
 
 export async function sitemapRoute() {
   const payload = await getPayload({ config })
-  const services = await payload.find({ collection: 'services', depth: 0, limit: 100, pagination: false })
+  const services = await payload.find({ collection: 'services', depth: 0, limit: 100, pagination: false, where: { hidden: { not_equals: true } } })
   const pair = (en: string, es: string) =>
     [en, es]
       .map(

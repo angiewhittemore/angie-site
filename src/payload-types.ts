@@ -176,6 +176,10 @@ export interface Service {
   menuBlurb?: string | null;
   onHomepage?: boolean | null;
   /**
+   * Keeps the page saved but removes it everywhere on the site.
+   */
+  hidden?: boolean | null;
+  /**
    * Lower numbers come first.
    */
   order?: number | null;
@@ -459,6 +463,7 @@ export interface ServicesSelect<T extends boolean = true> {
   icon?: T;
   menuBlurb?: T;
   onHomepage?: T;
+  hidden?: T;
   order?: T;
   homeBlurb?: T;
   h1?: T;

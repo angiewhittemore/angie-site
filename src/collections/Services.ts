@@ -49,6 +49,7 @@ export const Services: CollectionConfig = {
               type: 'row',
               fields: [
                 { name: 'onHomepage', label: 'Show on the homepage', type: 'checkbox', defaultValue: false },
+                { name: 'hidden', label: 'Hide from the site', type: 'checkbox', defaultValue: false, admin: { description: 'Keeps the page saved but removes it everywhere on the site.' } },
                 { name: 'order', type: 'number', defaultValue: 10, admin: { description: 'Lower numbers come first.' } },
               ],
             },

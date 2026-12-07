@@ -40,7 +40,7 @@ export async function loadSite(payload: Payload, locale: Locale) {
   const [home, settings, services, projects, testimonials] = await Promise.all([
     payload.findGlobal({ slug: 'home', locale, depth: 0 }),
     payload.findGlobal({ slug: 'site-settings', locale, depth: 1 }),
-    payload.find({ collection: 'services', locale, depth: 0, limit: 100, sort: 'order', pagination: false }),
+    payload.find({ collection: 'services', locale, depth: 0, limit: 100, sort: 'order', pagination: false, where: { hidden: { not_equals: true } } }),
     payload.find({ collection: 'projects', locale, depth: 1, limit: 50, sort: 'order', pagination: false }),
     payload.find({ collection: 'testimonials', locale, depth: 1, limit: 50, sort: 'order', pagination: false, where: { show: { equals: true } } }),
   ])
