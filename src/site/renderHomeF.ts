@@ -14,7 +14,7 @@ import {
 } from './shared'
 
 /* Design F (Angie, 2026-12-07): Linen Cream 60%, Deep Black 30%, Psychedelic Blue 10%.
-   Cream sections: hero, results, work, about, pricing, closing. Black: story, services, reviews, footer. */
+   Order: hero (cream), story (black), work (cream), services (black), about (cream), reviews + findable (black), closing (cream). */
 
 // Keyword markup Angie can type in the admin: [word] blue box, *word* italic serif,
 // **word** bold, __word__ underline. Runs on already-escaped text.
@@ -194,7 +194,7 @@ export function renderHomeF(site: Site, noindex: boolean) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/site.css?v=13">
+<link rel="stylesheet" href="/site.css?v=14">
 ${themeStyle(st)}
 <style>${homeFCss}</style>
 ${headLinks(enUrl, esUrl, l, noindex)}
@@ -247,12 +247,12 @@ ${headLinks(enUrl, esUrl, l, noindex)}
   </div>
 </section>
 
-<section class="sec cream results" aria-labelledby="rs-h">
+<section class="sec cream work" id="work" aria-labelledby="wk-h">
   <div class="wrap">
-    ${head2('rK', 'rH', 'rHa', 'rs-h')}
-    <div class="rcard">
-      <div class="big">${T('rN', 'b')}${T('rU', 'em')}${T('rP', 'p')}</div>
-      <div class="stats">${stats}</div>
+    ${head2('wK', 'wH', 'wHa', 'wk-h', T('wP', 'p', ' class="sp"'))}
+    <div class="wk">
+      <div class="wk-l"><ul class="wl">${wlist}</ul>${wlinks}</div>
+      <figure class="wk-f"><div class="bt"><i></i><i></i><i></i></div><div class="shot">${shots}</div></figure>
     </div>
   </div>
 </section>
@@ -261,16 +261,6 @@ ${headLinks(enUrl, esUrl, l, noindex)}
   <div class="wrap">
     ${head2('svcK', 'svcH', 'svcHa', 'sv-h')}
     <div class="grid">${svcCards}</div>
-  </div>
-</section>
-
-<section class="sec cream work" id="work" aria-labelledby="wk-h">
-  <div class="wrap">
-    ${head2('wK', 'wH', 'wHa', 'wk-h', T('wP', 'p', ' class="sp"'))}
-    <div class="wk">
-      <div class="wk-l"><ul class="wl">${wlist}</ul>${wlinks}</div>
-      <figure class="wk-f"><div class="bt"><i></i><i></i><i></i></div><div class="shot">${shots}</div></figure>
-    </div>
   </div>
 </section>
 
@@ -286,8 +276,6 @@ ${headLinks(enUrl, esUrl, l, noindex)}
 </section>
 
 ${reviews}
-
-${pricing}
 
 <section class="sec dark ft-band" aria-labelledby="fd-h">
   <div class="wrap fb"><div><h2 id="fd-h" data-t="fH">${r('fH')}</h2>${T('fP', 'p')}</div><a class="btn line light" href="https://findable.travel" rel="noopener" data-t="fB">${t('fB')}</a></div>

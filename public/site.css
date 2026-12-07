@@ -113,3 +113,8 @@ html.ct-open{overflow:hidden}
 .ct-wa a{color:var(--h);font-weight:700;text-decoration:none}
 @media(max-width:560px){.ct-card{padding:28px 20px 20px;border-radius:22px}.ct-steps span{display:none}}
 @media(prefers-reduced-motion:reduce){.ct[open],.ct-card,.ct fieldset{animation:none}}
+/* compact services menu (Angie 2026-12-07): 2 columns of 3, about 60% wide */
+@media(min-width:901px){.mega{left:auto;right:0;width:min(900px,64vw);grid-template-columns:minmax(0,1fr) 250px}.mega ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column}}
+@media(min-width:901px) and (max-width:1100px){.mega{width:min(720px,88vw);grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.mega ul{grid-auto-flow:row}}
+.mega .side .sc{font-size:30px;white-space:nowrap}
