@@ -2,7 +2,7 @@
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/payloadcms/payload/tree/3.x/templates/with-cloudflare-d1)
 
-This template comes configured with the bare minimum to get started on anything you need. See [Worker limits](#worker-limits) for deployment limits.
+**This can only be deployed on Paid Workers right now due to size limits.** This template comes configured with the bare minimum to get started on anything you need.
 
 ## Quick start
 
@@ -34,7 +34,7 @@ See the [Collections](https://payloadcms.com/docs/configuration/collections) doc
 
   Users are auth-enabled collections that have access to the admin panel.
 
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/main/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
+  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
 
 - #### Media
 
@@ -104,15 +104,19 @@ Cloudflare Workers runs in an [isolated environment that cannot access private I
 
 ## Known issues
 
+### Image resizing
+
+Workers do not support `sharp`, so image resizing features are not available. The Media collection has `crop` and `focalPoint` disabled for this reason, and options like `imageSizes` will not work.
+
 ### GraphQL
 
 We are currently waiting on some issues with GraphQL to be [fixed upstream in Workers](https://github.com/cloudflare/workerd/issues/5175) so full support for GraphQL is not currently guaranteed when deployed.
 
-### Worker limits
+### Worker size limits
 
-Workers Free and Workers Paid both have a [Worker size limit](https://developers.cloudflare.com/workers/platform/limits/#worker-size) of **64 MiB uncompressed**, with no compressed size limit. This includes your application code and its dependencies.
+We currently recommend deploying this template to the Paid Workers plan due to bundle [size limits](https://developers.cloudflare.com/workers/platform/limits/#worker-size) of 3mb. We're actively trying to reduce our bundle footprint over time to better meet this metric.
 
-The Workers Free plan has a [CPU time limit of 10 ms per HTTP request](https://developers.cloudflare.com/workers/platform/limits/#cpu-time), which authentication and server-side rendering workloads can exceed.
+This also applies to your own code, in the case of importing a lot of libraries you may find yourself limited by the bundle.
 
 ## Questions
 
