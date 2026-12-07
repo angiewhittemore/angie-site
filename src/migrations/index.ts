@@ -1,3 +1,4 @@
+import * as migration_20261207_153500_reviews_say_angie from './20261207_153500_reviews_say_angie';
 import * as migration_20260918_151419_initial from './20260918_151419_initial';
 import * as migration_20261207_040417_content_model from './20261207_040417_content_model';
 import * as migration_20261207_041000_seed_content from './20261207_041000_seed_content';
@@ -77,5 +78,10 @@ export const migrations = [
     up: migration_20261207_153000_more_testimonials.up,
     down: migration_20261207_153000_more_testimonials.down,
     name: '20261207_153000_more_testimonials',
+  },
+  {
+    up: migration_20261207_153500_reviews_say_angie.up,
+    down: migration_20261207_153500_reviews_say_angie.down,
+    name: '20261207_153500_reviews_say_angie',
   },
 ];

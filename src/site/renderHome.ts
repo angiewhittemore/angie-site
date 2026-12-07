@@ -95,7 +95,7 @@ export function renderHome(site: Site, noindex: boolean) {
   if (T.length) {
     const quoteMark = '<svg class="qm" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 6 4 1 12 0l1 4c-4 1-6 4-6 8h6v12zm18 0V14c0-8 4-13 12-14l1 4c-4 1-6 4-6 8h6v12z" fill="currentColor"/></svg>'
     const cards = T.map((t) => {
-      const who = `<figcaption>${mediaUrl(t.photo) ? `<img src="${esc(mediaUrl(t.photo))}" alt="" width="44" height="44" loading="lazy">` : `<span class="ini" aria-hidden="true">${esc(String(t.name || '?').trim().charAt(0))}</span>`}<span><b>${esc(t.name)}</b>${t.role ? `<small>${esc(t.role)}</small>` : ''}</span>${t.kind === 'credit' ? (t.link ? `<a class="src" href="${esc(t.link)}" rel="noopener">${l === 'es' ? 'Ver' : 'View'}</a>` : '') : t.link ? `<a class="src" href="${esc(t.link)}" rel="noopener">${esc(t.source || 'Source')}</a>` : t.source ? `<span class="src">${esc(t.source)}</span>` : ''}</figcaption>`
+      const who = `<figcaption>${mediaUrl(t.photo) ? `<img src="${esc(mediaUrl(t.photo))}" alt="" width="44" height="44" loading="lazy">` : `<span class="ini" aria-hidden="true">${esc(String(t.name || '?').trim().charAt(0))}</span>`}<span><b>${esc(t.name)}</b>${t.role ? `<small>${esc(t.role)}</small>` : ''}</span>${t.kind === 'credit' ? (t.link ? `<a class="src" href="${esc(t.link)}" rel="noopener">${l === 'es' ? 'Ver' : 'View'}</a>` : '') : ''}</figcaption>`
       return t.kind === 'credit'
         ? `<figure class="tm credit"><p class="tk">${esc(t.source || '')}</p><blockquote>${esc(t.quote)}</blockquote>${who}</figure>`
         : `<figure class="tm">${quoteMark}<blockquote>${esc(t.quote)}</blockquote>${who}</figure>`
