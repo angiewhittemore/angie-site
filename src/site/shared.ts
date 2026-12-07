@@ -37,11 +37,12 @@ export const hashLink = (l: Locale, hash: string) => (l === 'es' ? `/es#${hash}`
 export type Doc = Record<string, any>
 
 export async function loadSite(payload: Payload, locale: Locale) {
-  const [home, settings, services, projects] = await Promise.all([
+  const [home, settings, services, projects, testimonials] = await Promise.all([
     payload.findGlobal({ slug: 'home', locale, depth: 0 }),
     payload.findGlobal({ slug: 'site-settings', locale, depth: 1 }),
     payload.find({ collection: 'services', locale, depth: 0, limit: 100, sort: 'order', pagination: false }),
     payload.find({ collection: 'projects', locale, depth: 1, limit: 50, sort: 'order', pagination: false }),
+    payload.find({ collection: 'testimonials', locale, depth: 1, limit: 50, sort: 'order', pagination: false, where: { show: { equals: true } } }),
   ])
   return {
     locale,
@@ -49,6 +50,7 @@ export async function loadSite(payload: Payload, locale: Locale) {
     settings: settings as Doc,
     services: services.docs as Doc[],
     projects: projects.docs as Doc[],
+    testimonials: testimonials.docs as Doc[],
   }
 }
 export type Site = Awaited<ReturnType<typeof loadSite>>

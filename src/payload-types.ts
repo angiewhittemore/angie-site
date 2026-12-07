@@ -70,6 +70,7 @@ export interface Config {
     messages: Message;
     services: Service;
     projects: Project;
+    testimonials: Testimonial;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -82,6 +83,7 @@ export interface Config {
     messages: MessagesSelect<false> | MessagesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -287,6 +289,32 @@ export interface Media {
   height?: number | null;
 }
 /**
+ * Client quotes and credits shown on the homepage, in this order.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: number;
+  kind: 'quote' | 'credit';
+  quote: string;
+  name: string;
+  role?: string | null;
+  /**
+   * e.g. Facebook review
+   */
+  source?: string | null;
+  /**
+   * Optional link to the original
+   */
+  link?: string | null;
+  photo?: (number | null) | Media;
+  show?: boolean | null;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -347,6 +375,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'projects';
         value: number | Project;
+      } | null)
+    | ({
+        relationTo: 'testimonials';
+        value: number | Testimonial;
       } | null)
     | ({
         relationTo: 'media';
@@ -494,6 +526,23 @@ export interface ProjectsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials_select".
+ */
+export interface TestimonialsSelect<T extends boolean = true> {
+  kind?: T;
+  quote?: T;
+  name?: T;
+  role?: T;
+  source?: T;
+  link?: T;
+  photo?: T;
+  show?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -608,6 +657,8 @@ export interface Home {
   r3p?: string | null;
   r4?: string | null;
   r4p?: string | null;
+  tK?: string | null;
+  tH?: string | null;
   fH?: string | null;
   fP?: string | null;
   fB?: string | null;
@@ -667,6 +718,10 @@ export interface SiteSetting {
   whatsappMessage?: string | null;
   ruc?: string | null;
   /**
+   * Shown next to the headline. Leave empty to keep the current photo.
+   */
+  heroPhoto?: (number | null) | Media;
+  /**
    * Leave empty to keep the current photo.
    */
   aboutPhoto?: (number | null) | Media;
@@ -716,6 +771,8 @@ export interface HomeSelect<T extends boolean = true> {
   r3p?: T;
   r4?: T;
   r4p?: T;
+  tK?: T;
+  tH?: T;
   fH?: T;
   fP?: T;
   fB?: T;
@@ -756,6 +813,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   whatsappDisplay?: T;
   whatsappMessage?: T;
   ruc?: T;
+  heroPhoto?: T;
   aboutPhoto?: T;
   facebook?: T;
   instagram?: T;

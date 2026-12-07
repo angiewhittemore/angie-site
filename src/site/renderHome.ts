@@ -1,5 +1,6 @@
 import { homeTemplate } from './homeTemplate'
 import { homeFields } from './homeFields'
+import { homeExtraCss } from './homeExtraCss'
 import {
   esc,
   footer,
@@ -61,6 +62,27 @@ export function renderHome(site: Site, noindex: boolean) {
     (p, i) => `<li><button type="button" data-i="${i}"${i ? '' : ' aria-current="true"'}><span>${two(i + 1)}</span>${esc(p.name)}<i></i></button></li>`,
   ).join('')
 
+  // Close-up photo beside the headline.
+  const heroImg = esc(mediaUrl(st.heroPhoto) || '/angie.jpg')
+  html = html.replace(
+    '<section class="hero gut">\n      <div class="in">',
+    `<section class="hero gut has-me">\n      <figure class="hero-me"><img src="${heroImg}" alt="Angie Whittemore" width="640" height="804" fetchpriority="high"></figure>\n      <div class="in">`,
+  )
+
+  // Testimonials and credits, after About.
+  const T = site.testimonials
+  if (T.length) {
+    const quoteMark = '<svg class="qm" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 6 4 1 12 0l1 4c-4 1-6 4-6 8h6v12zm18 0V14c0-8 4-13 12-14l1 4c-4 1-6 4-6 8h6v12z" fill="currentColor"/></svg>'
+    const cards = T.map((t) => {
+      const who = `<figcaption>${mediaUrl(t.photo) ? `<img src="${esc(mediaUrl(t.photo))}" alt="" width="44" height="44" loading="lazy">` : `<span class="ini" aria-hidden="true">${esc(String(t.name || '?').trim().charAt(0))}</span>`}<span><b>${esc(t.name)}</b>${t.role ? `<small>${esc(t.role)}</small>` : ''}</span>${t.kind === 'credit' ? (t.link ? `<a class="src" href="${esc(t.link)}" rel="noopener">${l === 'es' ? 'Ver' : 'View'}</a>` : '') : t.link ? `<a class="src" href="${esc(t.link)}" rel="noopener">${esc(t.source || 'Source')}</a>` : t.source ? `<span class="src">${esc(t.source)}</span>` : ''}</figcaption>`
+      return t.kind === 'credit'
+        ? `<figure class="tm credit"><p class="tk">${esc(t.source || '')}</p><blockquote>${esc(t.quote)}</blockquote>${who}</figure>`
+        : `<figure class="tm">${quoteMark}<blockquote>${esc(t.quote)}</blockquote>${who}</figure>`
+    }).join('')
+    const section = `<section class="words gut" aria-labelledby="tm-h"><div class="wrap-w"><p class="kicker" data-t="tK">${h.tK ?? ''}</p><h2 id="tm-h" data-t="tH">${h.tH ?? ''}</h2><div class="tms">${cards}</div></div></section>\n\n  `
+    html = html.replace('<section class="travel gut">', section + '<section class="travel gut">')
+  }
+
   const title = st.seoTitle || 'Angie Whittemore'
   const desc = st.seoDescription || ''
   const enUrl = '/'
@@ -78,7 +100,7 @@ export function renderHome(site: Site, noindex: boolean) {
     WA_LINK: esc(waLink(st)),
     EMAIL: esc(st.email),
     ABOUT_IMG: esc(mediaUrl(st.aboutPhoto) || '/angie.jpg'),
-    THEME: themeStyle(st) + '\n' + headLinks(enUrl, esUrl, l, noindex),
+    THEME: themeStyle(st) + '\n' + `<style>${homeExtraCss}</style>` + '\n' + headLinks(enUrl, esUrl, l, noindex),
     SERVICES_JS: menuScript(site),
   }
   html = html.replace('const T = {es: {{ES}}};\nANGIE.lang(T.es, {{TITLES}});', 'ANGIE.lang();')

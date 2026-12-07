@@ -169,6 +169,18 @@ export const homeFields = [
   "long": false
  },
  {
+  "tab": "Testimonials",
+  "name": "tK",
+  "label": "Small label",
+  "long": false
+ },
+ {
+  "tab": "Testimonials",
+  "name": "tH",
+  "label": "Heading",
+  "long": false
+ },
+ {
   "tab": "findable.travel",
   "name": "fH",
   "label": "Heading",

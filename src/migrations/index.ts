@@ -5,6 +5,8 @@ import * as migration_20261207_102253_messages_and_plans from './20261207_102253
 import * as migration_20261207_103000_contact_and_social_prices from './20261207_103000_contact_and_social_prices';
 import * as migration_20261207_104000_footer_copyright from './20261207_104000_footer_copyright';
 import * as migration_20261207_104500_no_ticket_wording from './20261207_104500_no_ticket_wording';
+import * as migration_20261207_104731_testimonials_and_hero_photo from './20261207_104731_testimonials_and_hero_photo';
+import * as migration_20261207_105000_testimonials_content from './20261207_105000_testimonials_content';
 
 export const migrations = [
   {
@@ -25,7 +27,7 @@ export const migrations = [
   {
     up: migration_20261207_102253_messages_and_plans.up,
     down: migration_20261207_102253_messages_and_plans.down,
-    name: '20261207_102253_messages_and_plans'
+    name: '20261207_102253_messages_and_plans',
   },
   {
     up: migration_20261207_103000_contact_and_social_prices.up,
@@ -41,5 +43,15 @@ export const migrations = [
     up: migration_20261207_104500_no_ticket_wording.up,
     down: migration_20261207_104500_no_ticket_wording.down,
     name: '20261207_104500_no_ticket_wording',
+  },
+  {
+    up: migration_20261207_104731_testimonials_and_hero_photo.up,
+    down: migration_20261207_104731_testimonials_and_hero_photo.down,
+    name: '20261207_104731_testimonials_and_hero_photo'
+  },
+  {
+    up: migration_20261207_105000_testimonials_content.up,
+    down: migration_20261207_105000_testimonials_content.down,
+    name: '20261207_105000_testimonials_content',
   },
 ];
