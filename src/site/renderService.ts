@@ -221,7 +221,7 @@ ${rel ? `<section class="related gut"><div class="wrap">
 </main>
 ${footer(site)}
 ${menuScript(site)}
-<script src="/site.js?v=10"></script>
+<script src="/site.js?v=11"></script>
 <script>ANGIE.lang();</script>
 </body>
 </html>

@@ -71,12 +71,12 @@ const CT = {
   ind:'What industry are you in?',indO:['Hotel, B&B or vacation rental','Tours and activities','Restaurant or café','Real estate','Shop or retail','Professional services','Nonprofit','Other'],
   svc:'Which services are you interested in?',other:'Other',otherL:'What else can I help with?',msg:'Tell me a bit more',msgP:'What you have now, what you would like, and any dates I should know about.',
   next:'Next',back:'Back',send:'Send message',sending:'Sending…',close:'Close',req:'Please fill this in.',bad:'Please check your email address.',pick:'Choose your industry.',
-  okH:'Thank you!',okP:'Your message is on its way to me. I usually answer within one business day.',fail:'Something went wrong. Please try again, or write to me on WhatsApp.',wa:'Prefer WhatsApp?',waL:'Message me there'},
+  okSc:'Talk soon.',okH:'Thank you, {n}!',okP:'Your message is on its way to me. I usually answer within one business day.',fail:'Something went wrong. Please try again, or write to me on WhatsApp.',wa:'Prefer WhatsApp?',waL:'Message me there',wa2:'Need it sooner?',waL2:'Message me on WhatsApp'},
  es:{h:'Cuéntame qué necesitas.',steps:['Sobre ti','Tu negocio','Detalles'],name:'Tu nombre',email:'Correo',phone:'Teléfono o WhatsApp',opt:'opcional',
   ind:'¿En qué industria estás?',indO:['Hotel, B&B o alquiler vacacional','Tours y actividades','Restaurante o café','Bienes raíces','Tienda o comercio','Servicios profesionales','Sin fines de lucro','Otra'],
   svc:'¿Qué servicios te interesan?',other:'Otro',otherL:'¿En qué más te puedo ayudar?',msg:'Cuéntame un poco más',msgP:'Lo que tienes hoy, lo que te gustaría y cualquier fecha que deba saber.',
   next:'Siguiente',back:'Atrás',send:'Enviar mensaje',sending:'Enviando…',close:'Cerrar',req:'Completa este campo.',bad:'Revisa tu correo.',pick:'Elige tu industria.',
-  okH:'¡Gracias!',okP:'Tu mensaje ya me llegó. Normalmente respondo en un día hábil.',fail:'Algo salió mal. Inténtalo de nuevo o escríbeme por WhatsApp.',wa:'¿Prefieres WhatsApp?',waL:'Escríbeme ahí'}
+  okSc:'Hablamos pronto.',okH:'¡Gracias, {n}!',okP:'Tu mensaje ya me llegó. Normalmente respondo en un día hábil.',fail:'Algo salió mal. Inténtalo de nuevo o escríbeme por WhatsApp.',wa:'¿Prefieres WhatsApp?',waL:'Escríbeme ahí',wa2:'¿Lo necesitas antes?',waL2:'Escríbeme por WhatsApp'}
 };
 let dlg, openedAtC = 0;
 function contactDialog(){
@@ -106,7 +106,7 @@ function contactDialog(){
     '<fieldset data-step="2" hidden><legend class="sr">' + c.steps[2] + '</legend>' +
      '<label class="ct-f"><span>' + c.msg + '</span><textarea name="message" rows="6" maxlength="5000" placeholder="' + c.msgP + '"></textarea></label>' +
     '</fieldset>' +
-    '<div class="ct-done" hidden><h3>' + c.okH + '</h3><p>' + c.okP + '</p></div>' +
+    '<div class="ct-done" hidden><p>' + c.okP + '</p></div>' +
     '<p class="ct-err" role="alert"></p>' +
     '<div class="ct-nav"><button type="button" class="ghost ct-back" hidden>' + c.back + '</button><button type="submit" class="btn ct-go">' + c.next + '</button></div>' +
     (window.ANGIE_WA ? '<p class="ct-wa">' + c.wa + ' <a href="' + esc(window.ANGIE_WA) + '">' + c.waL + '</a></p>' : '') +
@@ -154,6 +154,11 @@ function contactDialog(){
       if (!r.ok) throw new Error(r.status);
       sets.forEach(s => s.hidden = true);
       f.querySelector('.ct-steps').hidden = true;
+      const first = String(fd.get('name') || '').trim().split(/\s+/)[0];
+      f.querySelector('.ct-sc').textContent = c.okSc;
+      f.querySelector('#ct-h').textContent = first ? c.okH.replace('{n}', first) : c.okH.replace(', {n}', '');
+      const wa = f.querySelector('.ct-wa');
+      if (wa) wa.innerHTML = c.wa2 + ' <a href="' + esc(window.ANGIE_WA) + '">' + c.waL2 + '</a>';
       f.querySelector('.ct-done').hidden = false;
       back.hidden = true; go.hidden = true;
     } catch (x) { err.textContent = c.fail; go.textContent = c.send; }

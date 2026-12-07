@@ -24,7 +24,7 @@ export const content: any = {
    "aP": "I am Angie. I work with a small number of businesses for the long run, so I know your site well enough to fix things before you ask.",
    "meC": "Bocas del Toro, Panama",
    "r1": "Always reachable",
-   "r1p": "WhatsApp or email, and you hear back from me, not a ticket system.",
+   "r1p": "WhatsApp or email, and you hear back from me.",
    "r2": "Fast",
    "r2p": "Small changes the same day. Problems handled before they cost you.",
    "r3": "Always a fix",
@@ -76,7 +76,7 @@ export const content: any = {
    "aP": "Soy Angie. Trabajo con pocos negocios y a largo plazo, así conozco tu sitio lo suficiente para arreglar las cosas antes de que me lo pidas.",
    "meC": "Bocas del Toro, Panamá",
    "r1": "Siempre disponible",
-   "r1p": "Por WhatsApp o correo, y te respondo yo, no un sistema de tickets.",
+   "r1p": "Por WhatsApp o correo, y te respondo yo.",
    "r2": "Rápida",
    "r2p": "Cambios pequeños el mismo día. Problemas resueltos antes de que te cuesten.",
    "r3": "Siempre hay solución",
@@ -902,8 +902,8 @@ export const content: any = {
     },
     {
      "title": {
-      "en": "A person, not a ticket",
-      "es": "Una persona, no un ticket"
+      "en": "Real help, from me",
+      "es": "Ayuda real, conmigo"
      },
      "text": {
       "en": "Message me directly. I already know your site.",
