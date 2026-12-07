@@ -12,6 +12,7 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Services } from './collections/Services'
 import { Projects } from './collections/Projects'
+import { Messages } from './collections/Messages'
 import { Home } from './globals/Home'
 import { SiteSettings } from './globals/SiteSettings'
 
@@ -90,7 +91,7 @@ export default buildConfig({
     // (600,000) fails there with InvalidConfiguration on sign-up and login.
     passwordHashIterations: 100000,
   },
-  collections: [Services, Projects, Media, Users],
+  collections: [Messages, Services, Projects, Media, Users],
   globals: [Home, SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

@@ -1,6 +1,8 @@
 import * as migration_20260918_151419_initial from './20260918_151419_initial';
 import * as migration_20261207_040417_content_model from './20261207_040417_content_model';
 import * as migration_20261207_041000_seed_content from './20261207_041000_seed_content';
+import * as migration_20261207_102253_messages_and_plans from './20261207_102253_messages_and_plans';
+import * as migration_20261207_103000_contact_and_social_prices from './20261207_103000_contact_and_social_prices';
 
 export const migrations = [
   {
@@ -11,11 +13,21 @@ export const migrations = [
   {
     up: migration_20261207_040417_content_model.up,
     down: migration_20261207_040417_content_model.down,
-    name: '20261207_040417_content_model'
+    name: '20261207_040417_content_model',
   },
   {
     up: migration_20261207_041000_seed_content.up,
     down: migration_20261207_041000_seed_content.down,
     name: '20261207_041000_seed_content',
+  },
+  {
+    up: migration_20261207_102253_messages_and_plans.up,
+    down: migration_20261207_102253_messages_and_plans.down,
+    name: '20261207_102253_messages_and_plans'
+  },
+  {
+    up: migration_20261207_103000_contact_and_social_prices.up,
+    down: migration_20261207_103000_contact_and_social_prices.down,
+    name: '20261207_103000_contact_and_social_prices',
   },
 ];

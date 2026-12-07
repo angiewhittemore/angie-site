@@ -71,6 +71,28 @@ export const Services: CollectionConfig = {
             { name: 'priceLabel', label: 'Price', type: 'text', localized: true, admin: { description: 'e.g. From $200 a month, or Priced for your project' } },
             { name: 'priceNote', label: 'Price note', type: 'textarea', localized: true },
             {
+              name: 'plans',
+              label: 'Price options',
+              type: 'array',
+              localized: true,
+              maxRows: 4,
+              admin: { description: 'Optional. Shows price cards side by side instead of the single price above.' },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'name', type: 'text', required: true },
+                    { name: 'price', type: 'text', required: true, admin: { description: 'e.g. $400' } },
+                    { name: 'unit', type: 'text', admin: { description: 'e.g. one-time, per month' } },
+                  ],
+                },
+                { name: 'blurb', label: 'Short description', type: 'text' },
+                { name: 'features', label: 'What is included', type: 'textarea', admin: { description: 'One per line.' } },
+                { name: 'note', label: 'Small print', type: 'text' },
+                { name: 'recommended', type: 'checkbox', defaultValue: false },
+              ],
+            },
+            {
               name: 'faq',
               label: 'Questions',
               type: 'array',

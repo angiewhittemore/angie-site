@@ -12,7 +12,6 @@ import {
   servicePath,
   SITE,
   themeStyle,
-  waLink,
   type Doc,
   type Site,
 } from './shared'
@@ -23,16 +22,16 @@ const L = {
     glance: 'At a glance', price: 'Price', langs: 'Languages', langsV: 'English and Spanish', who: 'Who you talk to', whoV: 'Me, on WhatsApp or email',
     based: 'Based in', basedV: 'Bocas del Toro, Panama', getK: 'What you get', getH: 'Everything included, nothing to chase.', howK: 'How it works',
     howH: 'Three steps, one person.', prK: 'Recent sites', prH: 'A few places I have built for', prcK: 'Pricing', quote: 'Ask for a quote',
-    findable: 'Visit findable.travel', fqK: 'Questions', fqH: 'Asked often', rlK: 'Goes well with', script: 'Just ask me.', eH: 'Tell me what you need.',
-    eP: 'A new site, a fix, a question about Google or AI. Send a message and I will answer myself.', eB: 'Message me on WhatsApp', homeOf: 'Home page of',
+    findable: 'Visit findable.travel', rec: 'Recommended', quote2: 'Get started', fqK: 'Questions', fqH: 'Asked often', rlK: 'Goes well with', script: 'Just ask me.', eH: 'Tell me what you need.',
+    eP: 'A new site, a fix, a question about Google or AI. Send a message and I will answer myself.', eB: 'Contact me', homeOf: 'Home page of',
   },
   es: {
     skip: 'Saltar al contenido', work: 'Trabajo', services: 'Servicios', about: 'Sobre mí', home: 'Inicio', ask: 'Pregúntame', seeP: 'Ver precios',
     glance: 'De un vistazo', price: 'Precio', langs: 'Idiomas', langsV: 'Español e inglés', who: 'Con quién hablas', whoV: 'Conmigo, por WhatsApp o correo',
     based: 'Desde', basedV: 'Bocas del Toro, Panamá', getK: 'Lo que recibes', getH: 'Todo incluido, nada que perseguir.', howK: 'Cómo funciona',
     howH: 'Tres pasos, una sola persona.', prK: 'Sitios recientes', prH: 'Algunos lugares para los que he trabajado', prcK: 'Precio', quote: 'Pide un presupuesto',
-    findable: 'Visitar findable.travel', fqK: 'Preguntas', fqH: 'Lo que más me preguntan', rlK: 'Combina bien con', script: 'Pregúntame.', eH: 'Cuéntame qué necesitas.',
-    eP: 'Un sitio nuevo, un arreglo, una pregunta sobre Google o la IA. Escríbeme y te respondo yo.', eB: 'Escríbeme por WhatsApp', homeOf: 'Página de inicio de',
+    findable: 'Visitar findable.travel', rec: 'Recomendado', quote2: 'Empezar', fqK: 'Preguntas', fqH: 'Lo que más me preguntan', rlK: 'Combina bien con', script: 'Pregúntame.', eH: 'Cuéntame qué necesitas.',
+    eP: 'Un sitio nuevo, un arreglo, una pregunta sobre Google o la IA. Escríbeme y te respondo yo.', eB: 'Contáctame', homeOf: 'Página de inicio de',
   },
 }
 
@@ -81,6 +80,20 @@ export function renderService(site: Site, s: Doc, noindex: boolean) {
     s.slug === 'travel-marketing'
       ? `<a class="btn" href="https://findable.travel">${T.findable}</a>`
       : `<a class="btn" href="${hashLink(l, 'ask')}">${T.quote}</a>`
+
+  const plans: Doc[] = s.plans || []
+  const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  const planCards = plans
+    .map(
+      (p) => `<article class="plan${p.recommended ? ' rec' : ''}">${p.recommended ? `<span class="badge">${T.rec}</span>` : ''}
+      <h3>${esc(p.name)}</h3>${p.blurb ? `<p class="pb">${esc(p.blurb)}</p>` : ''}
+      <p class="pp"><b>${esc(p.price)}</b>${p.unit ? ` <span>${esc(p.unit)}</span>` : ''}</p>
+      <ul>${String(p.features || '').split('\n').map((x) => x.trim()).filter(Boolean).map((x) => `<li>${tick}${esc(x)}</li>`).join('')}</ul>
+      <a class="${p.recommended ? 'btn' : 'btn alt'}" href="${hashLink(l, 'ask')}" data-contact>${T.quote2}</a>
+      ${p.note ? `<p class="pn">${esc(p.note)}</p>` : ''}
+    </article>`,
+    )
+    .join('')
 
   const ld = {
     '@context': 'https://schema.org',
@@ -132,7 +145,7 @@ ${headLinks(enUrl, esUrl, l, noindex)}
 <meta property="og:url" content="${url}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/site.css?v=9">
+<link rel="stylesheet" href="/site.css?v=10">
 <style>${serviceCss}</style>
 ${themeStyle(st)}
 <script type="application/ld+json">${jsonScript(ld)}</script>
@@ -184,10 +197,13 @@ ${themeStyle(st)}
   <ol class="steps">${steps}</ol>
 </div></section>
 ${proof}
-<section class="price gut" id="price"><div class="wrap price-in">
+${plans.length ? `<section class="plans gut" id="price"><div class="wrap">
+  <p class="kicker">${T.prcK}</p><h2>${esc(s.priceLabel)}</h2>${s.priceNote ? `<p class="plans-note">${esc(s.priceNote)}</p>` : ''}
+  <div class="plan-grid">${planCards}</div>
+</div></section>` : `<section class="price gut" id="price"><div class="wrap price-in">
   <div><p class="kicker">${T.prcK}</p><h2>${esc(s.priceLabel)}</h2><p>${esc(s.priceNote)}</p></div>
   ${priceCta}
-</div></section>
+</div></section>`}
 ${faq ? `<section class="faq gut"><div class="wrap faq-in">
   <div><p class="kicker">${T.fqK}</p><h2>${T.fqH}</h2></div>
   <div class="qs">${faq}</div>
@@ -200,12 +216,12 @@ ${rel ? `<section class="related gut"><div class="wrap">
   <p class="hand" lang="${l}">${T.script}</p>
   <h2>${T.eH}</h2>
   <p>${T.eP}</p>
-  <a class="btn" href="${esc(waLink(st))}">${T.eB}</a>
+  <a class="btn" href="${hashLink(l, 'ask')}" data-contact>${T.eB}</a>
 </section>
 </main>
 ${footer(site)}
 ${menuScript(site)}
-<script src="/site.js?v=9"></script>
+<script src="/site.js?v=10"></script>
 <script>ANGIE.lang();</script>
 </body>
 </html>

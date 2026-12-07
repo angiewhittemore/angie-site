@@ -64,5 +64,123 @@ function lang(){
   document.dispatchEvent(new CustomEvent('angie:lang', {detail: l}));
 }
 buildMega(document.documentElement.lang === 'es' ? 'es' : 'en');
-window.ANGIE = {S, svg, lang, buildMega};
+
+/* contact: a three-step pop-up, opened by "Just ask me", "Contact me" and any link to #ask */
+const CT = {
+ en:{h:'Tell me what you need.',steps:['About you','Your business','Details'],name:'Your name',email:'Email',phone:'Phone or WhatsApp',opt:'optional',
+  ind:'What industry are you in?',indO:['Hotel, B&B or vacation rental','Tours and activities','Restaurant or café','Real estate','Shop or retail','Professional services','Nonprofit','Other'],
+  svc:'Which services are you interested in?',other:'Other',otherL:'What else can I help with?',msg:'Tell me a bit more',msgP:'What you have now, what you would like, and any dates I should know about.',
+  next:'Next',back:'Back',send:'Send message',sending:'Sending…',close:'Close',req:'Please fill this in.',bad:'Please check your email address.',pick:'Choose your industry.',
+  okH:'Thank you!',okP:'Your message is on its way to me. I usually answer within one business day.',fail:'Something went wrong. Please try again, or write to me on WhatsApp.',wa:'Prefer WhatsApp?',waL:'Message me there'},
+ es:{h:'Cuéntame qué necesitas.',steps:['Sobre ti','Tu negocio','Detalles'],name:'Tu nombre',email:'Correo',phone:'Teléfono o WhatsApp',opt:'opcional',
+  ind:'¿En qué industria estás?',indO:['Hotel, B&B o alquiler vacacional','Tours y actividades','Restaurante o café','Bienes raíces','Tienda o comercio','Servicios profesionales','Sin fines de lucro','Otra'],
+  svc:'¿Qué servicios te interesan?',other:'Otro',otherL:'¿En qué más te puedo ayudar?',msg:'Cuéntame un poco más',msgP:'Lo que tienes hoy, lo que te gustaría y cualquier fecha que deba saber.',
+  next:'Siguiente',back:'Atrás',send:'Enviar mensaje',sending:'Enviando…',close:'Cerrar',req:'Completa este campo.',bad:'Revisa tu correo.',pick:'Elige tu industria.',
+  okH:'¡Gracias!',okP:'Tu mensaje ya me llegó. Normalmente respondo en un día hábil.',fail:'Algo salió mal. Inténtalo de nuevo o escríbeme por WhatsApp.',wa:'¿Prefieres WhatsApp?',waL:'Escríbeme ahí'}
+};
+let dlg, openedAtC = 0;
+function contactDialog(){
+  if (dlg) return dlg;
+  const l = document.documentElement.lang === 'es' ? 'es' : 'en', c = CT[l];
+  const opt = (v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>';
+  const chk = (v) => '<label class="ct-chip"><input type="checkbox" name="services" value="' + esc(v) + '"><span>' + esc(v) + '</span></label>';
+  dlg = document.createElement('dialog');
+  dlg.className = 'ct';
+  dlg.setAttribute('aria-labelledby', 'ct-h');
+  dlg.innerHTML =
+   '<form class="ct-card" novalidate>' +
+    '<button type="button" class="ct-x" aria-label="' + c.close + '"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
+    '<p class="ct-sc" lang="' + l + '">' + (SIDE[l] || SIDE.en).sc + '</p><h2 id="ct-h">' + c.h + '</h2>' +
+    '<ol class="ct-steps" aria-hidden="true">' + c.steps.map((s, i) => '<li data-s="' + i + '"><i>' + (i + 1) + '</i><span>' + s + '</span></li>').join('') + '</ol>' +
+    '<fieldset data-step="0"><legend class="sr">' + c.steps[0] + '</legend>' +
+     '<label class="ct-f"><span>' + c.name + ' <b aria-hidden="true">*</b></span><input name="name" autocomplete="name" required maxlength="120"><em></em></label>' +
+     '<label class="ct-f"><span>' + c.email + ' <b aria-hidden="true">*</b></span><input name="email" type="email" autocomplete="email" required maxlength="200"><em></em></label>' +
+     '<label class="ct-f"><span>' + c.phone + ' <small>' + c.opt + '</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="60"><em></em></label>' +
+     '<label class="ct-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>' +
+    '</fieldset>' +
+    '<fieldset data-step="1" hidden><legend class="sr">' + c.steps[1] + '</legend>' +
+     '<label class="ct-f"><span>' + c.ind + ' <b aria-hidden="true">*</b></span><select name="industry" required><option value=""></option>' + c.indO.map(opt).join('') + '</select><em></em></label>' +
+     '<div class="ct-f"><span id="ct-svc">' + c.svc + '</span><div class="ct-chips" role="group" aria-labelledby="ct-svc">' + S.map(x => chk(x.t)).join('') + chk(c.other) + '</div></div>' +
+     '<label class="ct-f ct-other" hidden><span>' + c.otherL + '</span><textarea name="otherServices" rows="3" maxlength="2000"></textarea></label>' +
+    '</fieldset>' +
+    '<fieldset data-step="2" hidden><legend class="sr">' + c.steps[2] + '</legend>' +
+     '<label class="ct-f"><span>' + c.msg + '</span><textarea name="message" rows="6" maxlength="5000" placeholder="' + c.msgP + '"></textarea></label>' +
+    '</fieldset>' +
+    '<div class="ct-done" hidden><h3>' + c.okH + '</h3><p>' + c.okP + '</p></div>' +
+    '<p class="ct-err" role="alert"></p>' +
+    '<div class="ct-nav"><button type="button" class="ghost ct-back" hidden>' + c.back + '</button><button type="submit" class="btn ct-go">' + c.next + '</button></div>' +
+    (window.ANGIE_WA ? '<p class="ct-wa">' + c.wa + ' <a href="' + esc(window.ANGIE_WA) + '">' + c.waL + '</a></p>' : '') +
+   '</form>';
+  document.body.appendChild(dlg);
+  const f = dlg.querySelector('form'), sets = [...f.querySelectorAll('fieldset')], go = f.querySelector('.ct-go'), back = f.querySelector('.ct-back'), err = f.querySelector('.ct-err');
+  let step = 0;
+  function show(n){
+    step = n;
+    sets.forEach((s, i) => s.hidden = i !== n);
+    f.querySelectorAll('.ct-steps li').forEach((li, i) => { li.toggleAttribute('data-on', i === n); li.toggleAttribute('data-done', i < n); });
+    back.hidden = n === 0;
+    go.textContent = n === sets.length - 1 ? c.send : c.next;
+    err.textContent = '';
+    const first = sets[n].querySelector('input:not([name=website]),select,textarea');
+    if (first) setTimeout(() => first.focus(), 30);
+  }
+  function check(){
+    let ok = true;
+    sets[step].querySelectorAll('[required]').forEach(inp => {
+      const box = inp.closest('.ct-f').querySelector('em');
+      let m = '';
+      if (!inp.value.trim()) m = inp.tagName === 'SELECT' ? c.pick : c.req;
+      else if (inp.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim())) m = c.bad;
+      box.textContent = m; inp.setAttribute('aria-invalid', String(!!m));
+      if (m && ok) { ok = false; inp.focus(); }
+    });
+    return ok;
+  }
+  f.addEventListener('change', e => {
+    if (e.target.name === 'services' && e.target.value === c.other) f.querySelector('.ct-other').hidden = !e.target.checked;
+  });
+  f.addEventListener('input', e => { const em = e.target.closest('.ct-f') && e.target.closest('.ct-f').querySelector('em'); if (em) { em.textContent = ''; e.target.removeAttribute('aria-invalid'); } });
+  back.addEventListener('click', () => show(step - 1));
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!check()) return;
+    if (step < sets.length - 1) return show(step + 1);
+    const fd = new FormData(f);
+    const body = {name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone'), website: fd.get('website'), industry: fd.get('industry'),
+      services: fd.getAll('services'), otherServices: fd.get('otherServices'), message: fd.get('message'), language: l, page: location.pathname, elapsed: Date.now() - openedAtC};
+    go.disabled = true; go.textContent = c.sending; err.textContent = '';
+    try {
+      const r = await fetch('/send-message', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body)});
+      if (!r.ok) throw new Error(r.status);
+      sets.forEach(s => s.hidden = true);
+      f.querySelector('.ct-steps').hidden = true;
+      f.querySelector('.ct-done').hidden = false;
+      back.hidden = true; go.hidden = true;
+    } catch (x) { err.textContent = c.fail; go.textContent = c.send; }
+    go.disabled = false;
+  });
+  dlg.querySelector('.ct-x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => document.documentElement.classList.remove('ct-open'));
+  dlg._show = show;
+  return dlg;
+}
+function openContact(){
+  const d = contactDialog();
+  if (d.open) return;
+  setOpen(false);
+  openedAtC = Date.now();
+  if (!d.querySelector('.ct-done').hidden) { d.remove(); dlg = null; return openContact(); }
+  document.documentElement.classList.add('ct-open');
+  d.showModal();
+  d._show(0);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href$="#ask"],[data-contact]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  openContact();
+});
+if (location.hash === '#contact') setTimeout(openContact, 300);
+window.ANGIE = {S, svg, lang, buildMega, openContact};
 })();

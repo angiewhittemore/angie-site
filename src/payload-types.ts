@@ -67,6 +67,7 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    messages: Message;
     services: Service;
     projects: Project;
     media: Media;
@@ -78,6 +79,7 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    messages: MessagesSelect<false> | MessagesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -126,6 +128,27 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * Sent from the contact form on the site. Newest first.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages".
+ */
+export interface Message {
+  id: number;
+  status?: ('new' | 'replied' | 'done') | null;
+  name: string;
+  email: string;
+  phone?: string | null;
+  industry?: string | null;
+  services?: string | null;
+  otherServices?: string | null;
+  message?: string | null;
+  language?: string | null;
+  page?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Each service has its own page at /services/<slug>. Switch the language at the top right to edit the Spanish version.
@@ -180,6 +203,30 @@ export interface Service {
    */
   priceLabel?: string | null;
   priceNote?: string | null;
+  /**
+   * Optional. Shows price cards side by side instead of the single price above.
+   */
+  plans?:
+    | {
+        name: string;
+        /**
+         * e.g. $400
+         */
+        price: string;
+        /**
+         * e.g. one-time, per month
+         */
+        unit?: string | null;
+        blurb?: string | null;
+        /**
+         * One per line.
+         */
+        features?: string | null;
+        note?: string | null;
+        recommended?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
   faq?:
     | {
         q: string;
@@ -290,6 +337,10 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'messages';
+        value: number | Message;
+      } | null)
+    | ({
         relationTo: 'services';
         value: number | Service;
       } | null)
@@ -349,6 +400,24 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages_select".
+ */
+export interface MessagesSelect<T extends boolean = true> {
+  status?: T;
+  name?: T;
+  email?: T;
+  phone?: T;
+  industry?: T;
+  services?: T;
+  otherServices?: T;
+  message?: T;
+  language?: T;
+  page?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services_select".
  */
 export interface ServicesSelect<T extends boolean = true> {
@@ -379,6 +448,18 @@ export interface ServicesSelect<T extends boolean = true> {
   showWork?: T;
   priceLabel?: T;
   priceNote?: T;
+  plans?:
+    | T
+    | {
+        name?: T;
+        price?: T;
+        unit?: T;
+        blurb?: T;
+        features?: T;
+        note?: T;
+        recommended?: T;
+        id?: T;
+      };
   faq?:
     | T
     | {

@@ -69,7 +69,7 @@ export function themeStyle(st: Doc) {
 /** Data the shared site.js needs to build the Services menu in this language. */
 export function menuScript(site: Site) {
   const S = site.services.map((s) => ({ href: servicePath(s, site.locale), slug: s.slug, i: s.icon, t: s.title, d: s.menuBlurb || '' }))
-  return `<script>window.ANGIE_S=${jsonScript(S)};window.ANGIE_HOME=${jsonScript(homePath(site.locale))};</script>`
+  return `<script>window.ANGIE_S=${jsonScript(S)};window.ANGIE_HOME=${jsonScript(homePath(site.locale))};window.ANGIE_WA=${jsonScript(site.settings.whatsapp ? waLink(site.settings) : '')};</script>`
 }
 
 const SOC: [string, string, string][] = [
