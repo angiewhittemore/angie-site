@@ -134,7 +134,7 @@ ${headLinks(enUrl, esUrl, l, noindex)}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="${esc(st.colorAccent || '#B84A72')}">
+<meta name="theme-color" content="${esc(st.colorAccent || '#002CFE')}">
 <meta property="og:site_name" content="Angie Whittemore">
 <meta property="og:locale" content="${l === 'es' ? 'es_PA' : 'en_US'}">
 <meta property="og:image" content="${SITE}/og-image.png">
@@ -145,7 +145,7 @@ ${headLinks(enUrl, esUrl, l, noindex)}
 <meta property="og:url" content="${url}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/site.css?v=10">
+<link rel="stylesheet" href="/site.css?v=11">
 <style>${serviceCss}</style>
 ${themeStyle(st)}
 <script type="application/ld+json">${jsonScript(ld)}</script>
@@ -221,7 +221,7 @@ ${rel ? `<section class="related gut"><div class="wrap">
 </main>
 ${footer(site)}
 ${menuScript(site)}
-<script src="/site.js?v=11"></script>
+<script src="/site.js?v=12"></script>
 <script>ANGIE.lang();</script>
 </body>
 </html>

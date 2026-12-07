@@ -170,12 +170,21 @@ function contactDialog(){
   dlg._show = show;
   return dlg;
 }
-function openContact(){
+function openContact(pre){
   const d = contactDialog();
   if (d.open) return;
   setOpen(false);
   openedAtC = Date.now();
-  if (!d.querySelector('.ct-done').hidden) { d.remove(); dlg = null; return openContact(); }
+  if (!d.querySelector('.ct-done').hidden) { d.remove(); dlg = null; return openContact(pre); }
+  if (pre && typeof pre === 'object') {
+    const f = d.querySelector('form'), l = document.documentElement.lang === 'es' ? 'es' : 'en';
+    f.querySelectorAll('input[name=services]').forEach(x => {
+      const on = (pre.services || []).includes(x.value) || (pre.other && x.value === CT[l].other);
+      if (on) x.checked = true;
+    });
+    if (pre.other) f.querySelector('.ct-other').hidden = false;
+    if (pre.message) { const m = f.querySelector('textarea[name=message]'); if (m && !m.value) m.value = pre.message; }
+  }
   document.documentElement.classList.add('ct-open');
   d.showModal();
   d._show(0);

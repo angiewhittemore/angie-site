@@ -637,16 +637,21 @@ export interface Home {
   start?: string | null;
   see?: string | null;
   cue?: string | null;
+  trustK?: string | null;
+  trustL?: string | null;
   nWork?: string | null;
   nServices?: string | null;
   nAbout?: string | null;
   ask?: string | null;
   svcH?: string | null;
   more?: string | null;
+  svcK?: string | null;
+  svcHa?: string | null;
   wK?: string | null;
   wH?: string | null;
   wP?: string | null;
   visit?: string | null;
+  wHa?: string | null;
   aH?: string | null;
   aP?: string | null;
   meC?: string | null;
@@ -663,6 +668,41 @@ export interface Home {
   fH?: string | null;
   fP?: string | null;
   fB?: string | null;
+  qP?: string | null;
+  qL?: string | null;
+  qPh?: string | null;
+  qGo?: string | null;
+  qOther?: string | null;
+  sK?: string | null;
+  sH?: string | null;
+  sHa?: string | null;
+  sP?: string | null;
+  s1t?: string | null;
+  s1p?: string | null;
+  s2t?: string | null;
+  s2p?: string | null;
+  s3t?: string | null;
+  s3p?: string | null;
+  s4t?: string | null;
+  s4p?: string | null;
+  rK?: string | null;
+  rH?: string | null;
+  rHa?: string | null;
+  rN?: string | null;
+  rU?: string | null;
+  rP?: string | null;
+  st1n?: string | null;
+  st1l?: string | null;
+  st2n?: string | null;
+  st2l?: string | null;
+  st3n?: string | null;
+  st3l?: string | null;
+  st4n?: string | null;
+  st4l?: string | null;
+  pK?: string | null;
+  pH?: string | null;
+  pHa?: string | null;
+  pService?: string | null;
   eH?: string | null;
   eP?: string | null;
   eB?: string | null;
@@ -692,7 +732,7 @@ export interface Home {
 export interface SiteSetting {
   id: number;
   /**
-   * Buttons, links, logo
+   * Buttons, links and key words (about 10% of the page)
    */
   colorAccent?: string | null;
   /**
@@ -700,11 +740,11 @@ export interface SiteSetting {
    */
   colorAccentDark?: string | null;
   /**
-   * Dark text and footer
+   * Text and the dark sections (about 30%)
    */
   colorInk?: string | null;
   /**
-   * Soft backgrounds
+   * Main background (about 60%)
    */
   colorBlush?: string | null;
   email: string;
@@ -752,16 +792,21 @@ export interface HomeSelect<T extends boolean = true> {
   start?: T;
   see?: T;
   cue?: T;
+  trustK?: T;
+  trustL?: T;
   nWork?: T;
   nServices?: T;
   nAbout?: T;
   ask?: T;
   svcH?: T;
   more?: T;
+  svcK?: T;
+  svcHa?: T;
   wK?: T;
   wH?: T;
   wP?: T;
   visit?: T;
+  wHa?: T;
   aH?: T;
   aP?: T;
   meC?: T;
@@ -778,6 +823,41 @@ export interface HomeSelect<T extends boolean = true> {
   fH?: T;
   fP?: T;
   fB?: T;
+  qP?: T;
+  qL?: T;
+  qPh?: T;
+  qGo?: T;
+  qOther?: T;
+  sK?: T;
+  sH?: T;
+  sHa?: T;
+  sP?: T;
+  s1t?: T;
+  s1p?: T;
+  s2t?: T;
+  s2p?: T;
+  s3t?: T;
+  s3p?: T;
+  s4t?: T;
+  s4p?: T;
+  rK?: T;
+  rH?: T;
+  rHa?: T;
+  rN?: T;
+  rU?: T;
+  rP?: T;
+  st1n?: T;
+  st1l?: T;
+  st2n?: T;
+  st2l?: T;
+  st3n?: T;
+  st3l?: T;
+  st4n?: T;
+  st4l?: T;
+  pK?: T;
+  pH?: T;
+  pHa?: T;
+  pService?: T;
   eH?: T;
   eP?: T;
   eB?: T;

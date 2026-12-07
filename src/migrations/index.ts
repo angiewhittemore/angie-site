@@ -1,4 +1,4 @@
-import * as migration_20261207_153500_reviews_say_angie from './20261207_153500_reviews_say_angie';
+import * as migration_20261207_174500_design_f_content from './20261207_174500_design_f_content';
 import * as migration_20260918_151419_initial from './20260918_151419_initial';
 import * as migration_20261207_040417_content_model from './20261207_040417_content_model';
 import * as migration_20261207_041000_seed_content from './20261207_041000_seed_content';
@@ -10,8 +10,10 @@ import * as migration_20261207_104731_testimonials_and_hero_photo from './202612
 import * as migration_20261207_105000_testimonials_content from './20261207_105000_testimonials_content';
 import * as migration_20261207_131006_hero_rotating_headline from './20261207_131006_hero_rotating_headline';
 import * as migration_20261207_131500_hero_headline_content from './20261207_131500_hero_headline_content';
-import * as migration_20261207_153000_more_testimonials from './20261207_153000_more_testimonials';
 import * as migration_20261207_140500_about_photo_caption from './20261207_140500_about_photo_caption';
+import * as migration_20261207_153000_more_testimonials from './20261207_153000_more_testimonials';
+import * as migration_20261207_153500_reviews_say_angie from './20261207_153500_reviews_say_angie';
+import * as migration_20261207_173824_home_f_fields from './20261207_173824_home_f_fields';
 
 export const migrations = [
   {
@@ -62,7 +64,7 @@ export const migrations = [
   {
     up: migration_20261207_131006_hero_rotating_headline.up,
     down: migration_20261207_131006_hero_rotating_headline.down,
-    name: '20261207_131006_hero_rotating_headline'
+    name: '20261207_131006_hero_rotating_headline',
   },
   {
     up: migration_20261207_131500_hero_headline_content.up,
@@ -83,5 +85,15 @@ export const migrations = [
     up: migration_20261207_153500_reviews_say_angie.up,
     down: migration_20261207_153500_reviews_say_angie.down,
     name: '20261207_153500_reviews_say_angie',
+  },
+  {
+    up: migration_20261207_173824_home_f_fields.up,
+    down: migration_20261207_173824_home_f_fields.down,
+    name: '20261207_173824_home_f_fields'
+  },
+  {
+    up: migration_20261207_174500_design_f_content.up,
+    down: migration_20261207_174500_design_f_content.down,
+    name: '20261207_174500_design_f_content',
   },
 ];

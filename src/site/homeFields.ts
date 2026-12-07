@@ -49,6 +49,18 @@ export const homeFields = [
   "long": false
  },
  {
+  "tab": "Hero",
+  "name": "trustK",
+  "label": "Trusted by: label",
+  "long": false
+ },
+ {
+  "tab": "Hero",
+  "name": "trustL",
+  "label": "Trusted by: names (one per line)",
+  "long": true
+ },
+ {
   "tab": "Navigation",
   "name": "nWork",
   "label": "Menu: Work",
@@ -85,6 +97,18 @@ export const homeFields = [
   "long": false
  },
  {
+  "tab": "Services intro",
+  "name": "svcK",
+  "label": "Small label",
+  "long": false
+ },
+ {
+  "tab": "Services intro",
+  "name": "svcHa",
+  "label": "Heading, colored ending",
+  "long": false
+ },
+ {
   "tab": "Work",
   "name": "wK",
   "label": "Small label",
@@ -106,6 +130,12 @@ export const homeFields = [
   "tab": "Work",
   "name": "visit",
   "label": "\"Visit the site\" link",
+  "long": false
+ },
+ {
+  "tab": "Work",
+  "name": "wHa",
+  "label": "Heading, colored ending",
   "long": false
  },
  {
@@ -202,6 +232,216 @@ export const homeFields = [
   "tab": "findable.travel",
   "name": "fB",
   "label": "Button",
+  "long": false
+ },
+ {
+  "tab": "Hero form",
+  "name": "qP",
+  "label": "Form: small line under Just ask me",
+  "long": false
+ },
+ {
+  "tab": "Hero form",
+  "name": "qL",
+  "label": "Form: question",
+  "long": false
+ },
+ {
+  "tab": "Hero form",
+  "name": "qPh",
+  "label": "Form: example text in the box",
+  "long": false
+ },
+ {
+  "tab": "Hero form",
+  "name": "qGo",
+  "label": "Form: button",
+  "long": false
+ },
+ {
+  "tab": "Hero form",
+  "name": "qOther",
+  "label": "Form: last choice (something else)",
+  "long": false
+ },
+ {
+  "tab": "Scroll story",
+  "name": "sK",
+  "label": "Small label",
+  "long": false
+ },
+ {
+  "tab": "Scroll story",
+  "name": "sH",
+  "label": "Heading",
+  "long": false
+ },
+ {
+  "tab": "Scroll story",
+  "name": "sHa",
+  "label": "Heading, colored ending",
+  "long": false
+ },
+ {
+  "tab": "Scroll story",
+  "name": "sP",
+  "label": "Intro",
+  "long": true
+ },
+ {
+  "tab": "Scroll story",
+  "name": "s1t",
+  "label": "Step 1 title",
+  "long": false
+ },
+ {
+  "tab": "Scroll story",
+  "name": "s1p",
+  "label": "Step 1 text",
+  "long": true
+ },
+ {
+  "tab": "Scroll story",
+  "name": "s2t",
+  "label": "Step 2 title",
+  "long": false
+ },
+ {
+  "tab": "Scroll story",
+  "name": "s2p",
+  "label": "Step 2 text",
+  "long": true
+ },
+ {
+  "tab": "Scroll story",
+  "name": "s3t",
+  "label": "Step 3 title",
+  "long": false
+ },
+ {
+  "tab": "Scroll story",
+  "name": "s3p",
+  "label": "Step 3 text",
+  "long": true
+ },
+ {
+  "tab": "Scroll story",
+  "name": "s4t",
+  "label": "Step 4 title",
+  "long": false
+ },
+ {
+  "tab": "Scroll story",
+  "name": "s4p",
+  "label": "Step 4 text",
+  "long": true
+ },
+ {
+  "tab": "Results",
+  "name": "rK",
+  "label": "Small label",
+  "long": false
+ },
+ {
+  "tab": "Results",
+  "name": "rH",
+  "label": "Heading",
+  "long": false
+ },
+ {
+  "tab": "Results",
+  "name": "rHa",
+  "label": "Heading, colored ending",
+  "long": false
+ },
+ {
+  "tab": "Results",
+  "name": "rN",
+  "label": "Big number",
+  "long": false
+ },
+ {
+  "tab": "Results",
+  "name": "rU",
+  "label": "Big number label",
+  "long": false
+ },
+ {
+  "tab": "Results",
+  "name": "rP",
+  "label": "Big number text",
+  "long": true
+ },
+ {
+  "tab": "Results",
+  "name": "st1n",
+  "label": "Stat 1 number",
+  "long": false
+ },
+ {
+  "tab": "Results",
+  "name": "st1l",
+  "label": "Stat 1 label",
+  "long": false
+ },
+ {
+  "tab": "Results",
+  "name": "st2n",
+  "label": "Stat 2 number",
+  "long": false
+ },
+ {
+  "tab": "Results",
+  "name": "st2l",
+  "label": "Stat 2 label",
+  "long": false
+ },
+ {
+  "tab": "Results",
+  "name": "st3n",
+  "label": "Stat 3 number",
+  "long": false
+ },
+ {
+  "tab": "Results",
+  "name": "st3l",
+  "label": "Stat 3 label",
+  "long": false
+ },
+ {
+  "tab": "Results",
+  "name": "st4n",
+  "label": "Stat 4 number",
+  "long": false
+ },
+ {
+  "tab": "Results",
+  "name": "st4l",
+  "label": "Stat 4 label",
+  "long": false
+ },
+ {
+  "tab": "Pricing",
+  "name": "pK",
+  "label": "Small label",
+  "long": false
+ },
+ {
+  "tab": "Pricing",
+  "name": "pH",
+  "label": "Heading",
+  "long": false
+ },
+ {
+  "tab": "Pricing",
+  "name": "pHa",
+  "label": "Heading, colored ending",
+  "long": false
+ },
+ {
+  "tab": "Pricing",
+  "name": "pService",
+  "label": "Service to show prices from (slug)",
   "long": false
  },
  {

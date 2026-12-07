@@ -24,10 +24,10 @@ export const SiteSettings: GlobalConfig = {
             {
               type: 'row',
               fields: [
-                color('colorAccent', 'Accent', '#B84A72', 'Buttons, links, logo'),
-                color('colorAccentDark', 'Accent, hover', '#9C3A60', 'Buttons when pressed'),
-                color('colorInk', 'Ink', '#3A0D22', 'Dark text and footer'),
-                color('colorBlush', 'Blush', '#F6E4EA', 'Soft backgrounds'),
+                color('colorAccent', 'Accent', '#002CFE', 'Buttons, links and key words (about 10% of the page)'),
+                color('colorAccentDark', 'Accent, hover', '#0021C2', 'Buttons when pressed'),
+                color('colorInk', 'Black', '#040203', 'Text and the dark sections (about 30%)'),
+                color('colorBlush', 'Cream', '#FBF1E7', 'Main background (about 60%)'),
               ],
             },
           ],

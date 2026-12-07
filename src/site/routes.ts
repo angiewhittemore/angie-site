@@ -1,6 +1,6 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
-import { renderHome } from './renderHome'
+import { renderHomeF } from './renderHomeF'
 import { renderService } from './renderService'
 import { htmlResponse, isPreviewHost, loadSite, servicePath, SITE, type Locale } from './shared'
 
@@ -10,7 +10,7 @@ export async function homeRoute(req: Request, locale: Locale) {
   const payload = await getPayload({ config })
   const site = await loadSite(payload, locale)
   const noindex = noindexFor(req, site.settings)
-  return htmlResponse(renderHome(site, noindex), noindex)
+  return htmlResponse(renderHomeF(site, noindex), noindex)
 }
 
 export async function serviceRoute(req: Request, locale: Locale, slug: string) {
