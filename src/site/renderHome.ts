@@ -80,7 +80,7 @@ export function renderHome(site: Site, noindex: boolean) {
   const heroImg = esc(mediaUrl(st.heroPhoto) || '/angie-cutout.webp')
   html = html.replace(
     '<section class="hero gut">\n      <div class="in">',
-    `<section class="hero gut has-me">\n      <figure class="hero-me"><img src="${heroImg}" alt="Angie Whittemore" width="800" height="1005" fetchpriority="high"></figure>\n      <div class="in">`,
+    `<section class="hero gut has-me">\n      <figure class="hero-me"><img src="${heroImg}" alt="Angie Whittemore" width="1100" height="1184" fetchpriority="high"></figure>\n      <div class="in">`,
   )
 
   // About photo: Angie at the Bocas del Toro booth, Expoturismo.
