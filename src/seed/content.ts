@@ -52,7 +52,7 @@ export const content: any = {
    "fBv": "Bocas del Toro, Panama",
    "fPay": "Easy payments",
    "fPv": "I accept Visa, Mastercard and American Express.",
-   "fCopy": "© 2009–2026 Angie Whittemore. Formerly Panama inDesign."
+   "fCopy": "© 2009–2026 Angie Whittemore."
   },
   "es": {
    "script": "Pregúntame.",
@@ -104,7 +104,7 @@ export const content: any = {
    "fBv": "Bocas del Toro, Panamá",
    "fPay": "Pagos fáciles",
    "fPv": "Acepto Visa, Mastercard y American Express.",
-   "fCopy": "© 2009–2026 Angie Whittemore. Antes Panama inDesign."
+   "fCopy": "© 2009–2026 Angie Whittemore."
   }
  },
  "services": [

@@ -3,6 +3,7 @@ import * as migration_20261207_040417_content_model from './20261207_040417_cont
 import * as migration_20261207_041000_seed_content from './20261207_041000_seed_content';
 import * as migration_20261207_102253_messages_and_plans from './20261207_102253_messages_and_plans';
 import * as migration_20261207_103000_contact_and_social_prices from './20261207_103000_contact_and_social_prices';
+import * as migration_20261207_104000_footer_copyright from './20261207_104000_footer_copyright';
 
 export const migrations = [
   {
@@ -29,5 +30,10 @@ export const migrations = [
     up: migration_20261207_103000_contact_and_social_prices.up,
     down: migration_20261207_103000_contact_and_social_prices.down,
     name: '20261207_103000_contact_and_social_prices',
+  },
+  {
+    up: migration_20261207_104000_footer_copyright.up,
+    down: migration_20261207_104000_footer_copyright.down,
+    name: '20261207_104000_footer_copyright',
   },
 ];
