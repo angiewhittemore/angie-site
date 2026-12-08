@@ -159,14 +159,14 @@ export function renderService(site: Site, s: Doc, noindex: boolean) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(s.lede)}">
 ${headLinks(enUrl, esUrl, l, noindex)}
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
 <meta name="theme-color" content="${esc(st.colorAccent || '#002CFE')}">
 <meta property="og:site_name" content="Angie Whittemore">
 <meta property="og:locale" content="${l === 'es' ? 'es_PA' : 'en_US'}">
-<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:image" content="${SITE}/og-image.png?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="${esc(title)}">

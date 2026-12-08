@@ -158,7 +158,7 @@ export function renderHomeF(site: Site, noindex: boolean) {
     '@type': 'ProfessionalService',
     name: 'Angie Whittemore',
     url: SITE + (l === 'es' ? esUrl : enUrl),
-    image: SITE + '/og-image.png',
+    image: SITE + '/og-image.png?v=2',
     email: st.email || undefined,
     telephone: st.whatsapp ? '+' + String(st.whatsapp).replace(/\D/g, '') : undefined,
     description: desc || undefined,
@@ -177,17 +177,17 @@ export function renderHomeF(site: Site, noindex: boolean) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
 <meta name="theme-color" content="#FBF1E7">
 <meta property="og:site_name" content="Angie Whittemore">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${l === 'es' ? esUrl : enUrl}">
-<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:image" content="${SITE}/og-image.png?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="${l === 'es' ? 'es_PA' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
