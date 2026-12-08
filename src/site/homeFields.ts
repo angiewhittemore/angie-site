@@ -343,6 +343,18 @@ export const homeFields = [
   "long": true
  },
  {
+  "tab": "Scroll story",
+  "name": "s5t",
+  "label": "Step 5 title",
+  "long": false
+ },
+ {
+  "tab": "Scroll story",
+  "name": "s5p",
+  "label": "Step 5 text",
+  "long": true
+ },
+ {
   "tab": "Results",
   "name": "rK",
   "label": "Small label",

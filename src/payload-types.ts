@@ -691,6 +691,8 @@ export interface Home {
   s3p?: string | null;
   s4t?: string | null;
   s4p?: string | null;
+  s5t?: string | null;
+  s5p?: string | null;
   rK?: string | null;
   rH?: string | null;
   rHa?: string | null;
@@ -847,6 +849,8 @@ export interface HomeSelect<T extends boolean = true> {
   s3p?: T;
   s4t?: T;
   s4p?: T;
+  s5t?: T;
+  s5p?: T;
   rK?: T;
   rH?: T;
   rHa?: T;

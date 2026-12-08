@@ -31,7 +31,7 @@ const ARROW = '<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M
 const UI = {
   en: {
     skip: 'Skip to content',
-    stage: ['Your site', 'Jungle cabins', 'by the sea', 'Book now', 'cabins bocas del toro', 'Jungle cabins by the sea | Bocas del Toro', 'Direct rates, breakfast included', 'Hotels in Bocas del Toro', 'Compare prices', 'New booking', 'Sara M. · 3 nights · Dec 18', 'WhatsApp', '“Do you have the ocean cabin in March?”', 'Luis R. · 5 nights · Jan 4'],
+    stage: ['Your site', 'Jungle cabins', 'by the sea', 'Book now', 'cabins bocas del toro', 'Jungle cabins by the sea | Bocas del Toro', 'Direct rates, breakfast included', 'Hotels in Bocas del Toro', 'Compare prices', 'New booking', 'Sara M. · 3 nights · Dec 18', 'WhatsApp', '“Do you have the ocean cabin in March?”', 'Luis R. · 5 nights · Jan 4', 'Your platform, your call', 'AI-built + CMS', 'Something else', 'Booking engine', 'Channel manager', 'In sync'],
     visit: 'Visit site',
     from: 'one time',
     rec: 'Most chosen',
@@ -41,7 +41,7 @@ const UI = {
   },
   es: {
     skip: 'Ir al contenido',
-    stage: ['Tu sitio', 'Cabañas en la selva', 'frente al mar', 'Reservar', 'cabañas bocas del toro', 'Cabañas en la selva frente al mar | Bocas del Toro', 'Tarifas directas, desayuno incluido', 'Hoteles en Bocas del Toro', 'Comparar precios', 'Nueva reserva', 'Sara M. · 3 noches · 18 dic', 'WhatsApp', '“¿Tienes la cabaña frente al mar en marzo?”', 'Luis R. · 5 noches · 4 ene'],
+    stage: ['Tu sitio', 'Cabañas en la selva', 'frente al mar', 'Reservar', 'cabañas bocas del toro', 'Cabañas en la selva frente al mar | Bocas del Toro', 'Tarifas directas, desayuno incluido', 'Hoteles en Bocas del Toro', 'Comparar precios', 'Nueva reserva', 'Sara M. · 3 noches · 18 dic', 'WhatsApp', '“¿Tienes la cabaña frente al mar en marzo?”', 'Luis R. · 5 noches · 4 ene', 'Tu plataforma, tú decides', 'Con IA + CMS', 'Otra', 'Motor de reservas', 'Channel manager', 'Sincronizado'],
     visit: 'Ver sitio',
     from: 'pago único',
     rec: 'La más elegida',
@@ -81,10 +81,11 @@ export function renderHomeF(site: Site, noindex: boolean) {
   const screens = [
     `<div class="scr s0"><i class="bl w8"></i><i class="bl w6 sm"></i><i class="bl hero"></i><i class="bl w4 sm"></i><i class="bl w7 sm"></i><div class="row3"><i></i><i></i><i></i></div></div>`,
     `<div class="scr s1"><div class="mh"><b>${sx[1]}</b><em>${sx[2]}</em><span class="mb">${sx[3]}</span></div><div class="row3 ph"><i></i><i></i><i></i></div></div>`,
-    `<div class="scr s2"><p class="q">${sx[4]}</p><div class="res me"><small>${l === 'es' ? 'tuhotel.com' : 'yourhotel.com'}</small><b>${sx[5]}</b><small>4.9 · ${sx[6]}</small></div><div class="res"><small>booking.com</small><b>${sx[7]}</b><small>${sx[8]}</small></div></div>`,
-    `<div class="scr s3"><div class="nt on"><b>${sx[9]}</b><span>${sx[10]}</span></div><div class="nt"><b>${sx[11]}</b><span>${sx[12]}</span></div><div class="nt"><b>${sx[9]}</b><span>${sx[13]}</span></div></div>`,
+    `<div class="scr s2"><p class="pq">${sx[14]}</p><div class="pf"><span class="on">${sx[15]}</span><span>WordPress</span><span>Wix</span><span>Webflow</span><span>${sx[16]}</span></div><div class="cd"><i class="bl w7 sm"></i><i class="bl w4 sm"></i><i class="bl w6 sm"></i><i class="bl w8 sm"></i></div></div>`,
+    `<div class="scr s3"><p class="q">${sx[4]}</p><div class="res me"><small>${l === 'es' ? 'tuhotel.com' : 'yourhotel.com'}</small><b>${sx[5]}</b><small>4.9 · ${sx[6]}</small></div><div class="res"><small>booking.com</small><b>${sx[7]}</b><small>${sx[8]}</small></div></div>`,
+    `<div class="scr s4"><div class="nt on"><b>${sx[9]}</b><span>${sx[10]}</span></div><div class="nt"><b>${sx[11]}</b><span>${sx[12]}</span></div><div class="nt"><b>${sx[9]}</b><span>${sx[13]}</span></div><p class="sync"><i></i>${sx[17]} · ${sx[18]} · Airbnb · Booking.com <b>${sx[19]}</b></p></div>`,
   ].join('')
-  const steps = [1, 2, 3, 4]
+  const steps = [1, 2, 3, 4, 5]
     .map((n) => `<li class="step" data-s="${n - 1}"${n === 1 ? ' data-on' : ''}><span class="n">${two(n)}</span><div>${T(`s${n}t`, 'h3')}${T(`s${n}p`, 'p')}</div></li>`)
     .join('')
 
@@ -242,7 +243,7 @@ ${headLinks(enUrl, esUrl, l, noindex)}
     ${head2('sK', 'sH', 'sHa', 'st-h', T('sP', 'p', ' class="sp"'))}
     <div class="st" data-s="0">
       <ol class="steps">${steps}</ol>
-      <div class="stage" aria-hidden="true"><div class="br"><div class="bt"><i></i><i></i><i></i><span>${sx[0]}</span></div><div class="screens">${screens}</div></div><div class="prog"><i></i><i></i><i></i><i></i></div></div>
+      <div class="stage" aria-hidden="true"><div class="br"><div class="bt"><i></i><i></i><i></i><span>${sx[0]}</span></div><div class="screens">${screens}</div></div><div class="prog"><i></i><i></i><i></i><i></i><i></i></div></div>
     </div>
   </div>
 </section>
