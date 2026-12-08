@@ -37,6 +37,29 @@ const L = {
 
 const chevron = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 
+
+// Instagram accounts Angie manages (Angie, 2026-12-07). Images in public/social/<handle>/.
+const IG = [
+  { h: 'visit_bocasdeltoro', n: 'Visit Bocas del Toro', en: 'Official tourism account', es: 'Cuenta oficial de turismo' },
+  { h: 'palmaroyale', n: 'Palma Royale', en: 'Boutique hotel', es: 'Hotel boutique' },
+  { h: 'vibebocasdeltoro', n: 'Vibe Bocas del Toro', en: 'Restaurant and live music', es: 'Restaurante y música en vivo' },
+  { h: 'buenavistabocas', n: 'Buena Vista', en: 'Restaurant on the water', es: 'Restaurante frente al mar' },
+  { h: 'bocasbestpropertyinter', n: 'Bocas Best Property', en: 'Real estate agency', es: 'Agencia de bienes raíces' },
+]
+const igSection = (l: 'en' | 'es') => {
+  const phones = IG.map(
+    (a) =>
+      `<li><a class="ph" href="https://www.instagram.com/${a.h}/" rel="noopener"><span class="scr"><span class="top"><img src="/social/${a.h}/avatar.webp" alt="" width="160" height="160" loading="lazy"><span><b>${a.h}</b><small>${esc(a[l])}</small></span></span><span class="gr"><span class="gi">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 1, 2, 3, 4]
+        .map((i) => `<img src="/social/${a.h}/${i}.webp" alt="" width="238" height="318" loading="lazy">`)
+        .join('')}</span></span></span></a><p><b>${esc(a.n)}</b><span>@${a.h}</span></p></li>`,
+  ).join('')
+  const t =
+    l === 'es'
+      ? { k: 'Cuentas que manejo', h: 'Las redes que manejo <em>ahora mismo.</em>', p: 'Hoteles, restaurantes, bienes raíces y la cuenta oficial de turismo de Bocas del Toro. Toca un teléfono para ver la cuenta.' }
+      : { k: 'Accounts I run', h: 'Feeds I manage <em>right now.</em>', p: 'Hotels, restaurants, real estate and the official tourism account of Bocas del Toro. Tap a phone to see the account.' }
+  return `<section class="ig gut"><div class="wrap"><p class="kicker">${t.k}</p><h2>${t.h}</h2><p class="lead">${t.p}</p><ul class="phones">${phones}</ul></div></section>`
+}
+
 export function renderService(site: Site, s: Doc, noindex: boolean) {
   const l = site.locale
   const T = L[l]
@@ -191,6 +214,7 @@ ${themeStyle(st)}
   <h2>${T.getH}</h2>
   <div class="cards">${get}</div>
 </div></section>
+${s.slug === 'social-media' ? igSection(l) : ''}
 <section class="how gut"><div class="wrap">
   <p class="kicker">${T.howK}</p>
   <h2>${T.howH}</h2>
