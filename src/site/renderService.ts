@@ -47,17 +47,24 @@ const IG = [
   { h: 'bocasbestpropertyinter', n: 'Bocas Best Property', en: 'Real estate agency', es: 'Agencia de bienes raíces' },
 ]
 const igSection = (l: 'en' | 'es') => {
-  const phones = IG.map(
-    (a) =>
-      `<li><a class="ph" href="https://www.instagram.com/${a.h}/" rel="noopener"><span class="scr"><span class="top"><img src="/social/${a.h}/avatar.webp" alt="" width="160" height="160" loading="lazy"><span><b>${a.h}</b><small>${esc(a[l])}</small></span></span><span class="gr"><span class="gi">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 1, 2, 3, 4]
-        .map((i) => `<img src="/social/${a.h}/${i}.webp" alt="" width="238" height="318" loading="lazy">`)
-        .join('')}</span></span></span></a><p><b>${esc(a.n)}</b><span>@${a.h}</span></p></li>`,
-  ).join('')
+  const img = (h: string, n: number, cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="/social/${h}/${n}.webp" alt="" width="238" height="318" loading="lazy">`
+  const head = (h: string) => `<span class="hd"><img src="/social/${h}/avatar.webp" alt="" width="160" height="160" loading="lazy"><b>${h}</b></span>`
+  const ICO = '<span class="act" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.2-6.4L20 4v5h-5"/></svg><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-6z"/></svg></span>'
   const t =
     l === 'es'
-      ? { k: 'Cuentas que manejo', h: 'Las redes que manejo <em>ahora mismo.</em>', p: 'Hoteles, restaurantes, bienes raíces y la cuenta oficial de turismo de Bocas del Toro. Toca un teléfono para ver la cuenta.' }
-      : { k: 'Accounts I run', h: 'Feeds I manage <em>right now.</em>', p: 'Hotels, restaurants, real estate and the official tourism account of Bocas del Toro. Tap a phone to see the account.' }
-  return `<section class="ig gut"><div class="wrap"><p class="kicker">${t.k}</p><h2>${t.h}</h2><p class="lead">${t.p}</p><ul class="phones">${phones}</ul></div></section>`
+      ? { k: 'Cuentas que manejo', h: 'Las redes que manejo <em>ahora mismo.</em>', p: 'Reels, galerías y gráficos para hoteles, restaurantes, bienes raíces y la cuenta oficial de turismo de Bocas del Toro.', reel: 'Reel', gal: 'Galería', gfx: 'Gráfico' }
+      : { k: 'Accounts I run', h: 'Feeds I manage <em>right now.</em>', p: 'Reels, galleries and graphics for hotels, restaurants, real estate and the official tourism account of Bocas del Toro.', reel: 'Reel', gal: 'Gallery', gfx: 'Graphic' }
+  const reel = `<a class="ph p1" href="https://www.instagram.com/vibebocasdeltoro/" rel="noopener" data-d="1.4"><span class="scr reel" data-cycle="4200">${[1, 2, 3].map((n, k) => img('vibebocasdeltoro', n, k ? '' : 'on')).join('')}<span class="bar"><i></i></span><span class="ov">${head('vibebocasdeltoro')}<small>${l === 'es' ? 'Música en vivo cada fin de semana' : 'Live music every weekend'}</small></span>${ICO}</span></a>`
+  const gal = `<a class="ph p2" href="https://www.instagram.com/visit_bocasdeltoro/" rel="noopener" data-d="0.8"><span class="scr post">${head('visit_bocasdeltoro')}<span class="car" data-car="3000"><span class="trk">${[2, 3, 9, 10].map((n) => img('visit_bocasdeltoro', n)).join('')}</span></span><span class="dots"><i class="on"></i><i></i><i></i><i></i></span><span class="cap"><i></i><i></i></span></span></a>`
+  const gfx = `<a class="ph p3" href="https://www.instagram.com/bocasbestpropertyinter/" rel="noopener" data-d="2"><span class="scr post">${head('bocasbestpropertyinter')}<span class="gx" data-cycle="4800">${[1, 4, 7].map((n, k) => img('bocasbestpropertyinter', n, k ? '' : 'on')).join('')}<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="cap"><i></i><i></i></span></span></a>`
+  const list = IG.map((a) => `<li><a href="https://www.instagram.com/${a.h}/" rel="noopener"><img src="/social/${a.h}/avatar.webp" alt="" width="160" height="160" loading="lazy"><span><b>${esc(a.n)}</b><small>${esc(a[l])}</small></span></a></li>`).join('')
+  return `<section class="ig gut"><div class="wrap ig-in"><div class="ig-t"><p class="kicker">${t.k}</p><h2>${t.h}</h2><p class="lead">${t.p}</p><ul class="accts">${list}</ul></div><div class="stage3" aria-hidden="true">${gal}${gfx}${reel}</div></div></section>
+<script>(function(){var s=document.querySelector('.stage3');if(!s)return;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var sec=s.closest('.ig');if(!rm&&matchMedia('(hover:hover)').matches){sec.addEventListener('pointermove',function(e){var r=sec.getBoundingClientRect();s.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));s.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});sec.addEventListener('pointerleave',function(){s.style.setProperty('--mx',0);s.style.setProperty('--my',0)})}
+if(rm)return;
+[].forEach.call(s.querySelectorAll('[data-cycle]'),function(b){var im=b.querySelectorAll('img'),i=0;setInterval(function(){im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');b.classList.remove('beat');void b.offsetWidth;b.classList.add('beat')},+b.dataset.cycle)});
+[].forEach.call(s.querySelectorAll('[data-car]'),function(c){var tr=c.querySelector('.trk'),n=tr.children.length,d=c.parentNode.querySelectorAll('.dots i'),i=0;setInterval(function(){i=(i+1)%n;tr.style.transform='translateX('+(-100*i)+'%)';[].forEach.call(d,function(x,k){x.classList.toggle('on',k===i)})},+c.dataset.car)});
+})();</script>`
 }
 
 export function renderService(site: Site, s: Doc, noindex: boolean) {
