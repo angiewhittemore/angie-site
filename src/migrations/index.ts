@@ -1,3 +1,4 @@
+import * as migration_20261208_021000_ga_id_value from './20261208_021000_ga_id_value';
 import * as migration_20261208_020000_allow_google from './20261208_020000_allow_google';
 import * as migration_20260918_151419_initial from './20260918_151419_initial';
 import * as migration_20261207_040417_content_model from './20261207_040417_content_model';
@@ -155,5 +156,10 @@ export const migrations = [
     up: migration_20261208_020000_allow_google.up,
     down: migration_20261208_020000_allow_google.down,
     name: '20261208_020000_allow_google',
+  },
+  {
+    up: migration_20261208_021000_ga_id_value.up,
+    down: migration_20261208_021000_ga_id_value.down,
+    name: '20261208_021000_ga_id_value',
   },
 ];
