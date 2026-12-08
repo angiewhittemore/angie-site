@@ -1577,7 +1577,7 @@ export const content: any = {
   "whatsappMessage": "Hola Angie",
   "ruc": "RUC 8-754-1016 DV 25",
   "facebook": "https://www.facebook.com/MarketingPanama/",
-  "instagram": "https://www.instagram.com/panamaindesign/",
+  "instagram": "https://www.instagram.com/angiewhittemore.pa/",
   "linkedin": "https://pa.linkedin.com/in/angiewhittemore",
   "x": "https://twitter.com/PanamaInDesign",
   "colorAccent": "#B84A72",

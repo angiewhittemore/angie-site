@@ -1,3 +1,4 @@
+import * as migration_20261208_030000_instagram from './20261208_030000_instagram';
 import * as migration_20261208_021000_ga_id_value from './20261208_021000_ga_id_value';
 import * as migration_20261208_020000_allow_google from './20261208_020000_allow_google';
 import * as migration_20260918_151419_initial from './20260918_151419_initial';
@@ -161,5 +162,10 @@ export const migrations = [
     up: migration_20261208_021000_ga_id_value.up,
     down: migration_20261208_021000_ga_id_value.down,
     name: '20261208_021000_ga_id_value',
+  },
+  {
+    up: migration_20261208_030000_instagram.up,
+    down: migration_20261208_030000_instagram.down,
+    name: '20261208_030000_instagram',
   },
 ];
