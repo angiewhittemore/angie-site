@@ -1,3 +1,4 @@
+import * as migration_20261208_001000_websites_platforms from './20261208_001000_websites_platforms';
 import * as migration_20260918_151419_initial from './20260918_151419_initial';
 import * as migration_20261207_040417_content_model from './20261207_040417_content_model';
 import * as migration_20261207_041000_seed_content from './20261207_041000_seed_content';
@@ -125,5 +126,10 @@ export const migrations = [
     up: migration_20261208_000434_story_development.up,
     down: migration_20261208_000434_story_development.down,
     name: '20261208_000434_story_development'
+  },
+  {
+    up: migration_20261208_001000_websites_platforms.up,
+    down: migration_20261208_001000_websites_platforms.down,
+    name: '20261208_001000_websites_platforms',
   },
 ];
