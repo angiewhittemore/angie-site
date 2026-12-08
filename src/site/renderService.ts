@@ -74,7 +74,8 @@ export function renderService(site: Site, s: Doc, noindex: boolean) {
   const enUrl = servicePath(s, 'en')
   const esUrl = servicePath(s, 'es')
   const url = SITE + (l === 'es' ? esUrl : enUrl)
-  const title = `${s.title} | Angie Whittemore`
+  const title = s.seoTitle || `${s.title} | Angie Whittemore`
+  const metaDesc = s.seoDescription || s.lede
   const byId = new Map(site.services.map((x) => [x.id, x]))
 
   const get = (s.get || [])
@@ -157,7 +158,7 @@ export function renderService(site: Site, s: Doc, noindex: boolean) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(s.lede)}">
+<meta name="description" content="${esc(metaDesc)}">
 ${headLinks(enUrl, esUrl, l, noindex)}
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
@@ -170,7 +171,7 @@ ${headLinks(enUrl, esUrl, l, noindex)}
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(s.lede)}">
+<meta property="og:description" content="${esc(metaDesc)}">
 <meta property="og:url" content="${url}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Instrument+Serif:ital@0;1&display=swap">

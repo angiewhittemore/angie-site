@@ -30,17 +30,19 @@ export async function serviceRoute(req: Request, locale: Locale, slug: string) {
 export async function sitemapRoute() {
   const payload = await getPayload({ config })
   const services = await payload.find({ collection: 'services', depth: 0, limit: 100, pagination: false, where: { hidden: { not_equals: true } } })
-  const pair = (en: string, es: string) =>
+  const lm = (d?: string) => (d ? `<lastmod>${String(d).slice(0, 10)}</lastmod>` : '')
+  const home = await payload.findGlobal({ slug: 'home', depth: 0 })
+  const pair = (en: string, es: string, mod = '') =>
     [en, es]
       .map(
         (loc) =>
-          `<url><loc>${SITE}${loc}</loc><xhtml:link rel="alternate" hreflang="en" href="${SITE}${en}"/><xhtml:link rel="alternate" hreflang="es" href="${SITE}${es}"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${en}"/></url>`,
+          `<url><loc>${SITE}${loc}</loc>${mod}<xhtml:link rel="alternate" hreflang="en" href="${SITE}${en}"/><xhtml:link rel="alternate" hreflang="es" href="${SITE}${es}"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${en}"/></url>`,
       )
       .join('')
   const body =
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' +
-    pair('/', '/es') +
-    services.docs.map((s) => pair(servicePath(s, 'en'), servicePath(s, 'es'))).join('') +
+    pair('/', '/es', lm(home.updatedAt as string)) +
+    services.docs.map((s) => pair(servicePath(s, 'en'), servicePath(s, 'es'), lm(s.updatedAt as string))).join('') +
     '</urlset>\n'
   return new Response(body, { headers: { 'content-type': 'application/xml; charset=utf-8' } })
 }

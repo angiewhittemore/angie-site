@@ -162,6 +162,14 @@ export interface Service {
   id: number;
   title: string;
   /**
+   * The blue link in Google results. About 60 characters. Leave empty to use the service name.
+   */
+  seoTitle?: string | null;
+  /**
+   * The text under the link in Google results. About 150 characters. Leave empty to use the intro paragraph.
+   */
+  seoDescription?: string | null;
+  /**
    * English web address, e.g. websites
    */
   slug: string;
@@ -458,6 +466,8 @@ export interface MessagesSelect<T extends boolean = true> {
  */
 export interface ServicesSelect<T extends boolean = true> {
   title?: T;
+  seoTitle?: T;
+  seoDescription?: T;
   slug?: T;
   slugEs?: T;
   icon?: T;

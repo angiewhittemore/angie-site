@@ -36,6 +36,8 @@ export const Services: CollectionConfig = {
           label: 'Basics',
           fields: [
             { name: 'title', type: 'text', required: true, localized: true },
+            { name: 'seoTitle', label: 'Google title', type: 'text', localized: true, admin: { description: 'The blue link in Google results. About 60 characters. Leave empty to use the service name.' } },
+            { name: 'seoDescription', label: 'Google description', type: 'textarea', localized: true, admin: { description: 'The text under the link in Google results. About 150 characters. Leave empty to use the intro paragraph.' } },
             {
               type: 'row',
               fields: [
