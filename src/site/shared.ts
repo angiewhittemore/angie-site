@@ -111,7 +111,7 @@ export function footer(site: Site) {
           <li>${t('fWa', 'span', ' class="lbl"')}<a href="${esc(waLink({ whatsapp: st.whatsapp }))}">${esc(st.whatsappDisplay)}</a></li>
           <li>${t('fBase', 'span', ' class="lbl"')}${t('fBv')}</li>
           <li>${t('fPay', 'span', ' class="lbl"')}${t('fPv')}
-            <span class="cards" aria-hidden="true"><i>VISA</i><i>Mastercard</i><i>AMEX</i></span></li>
+            <span class="paycards"><svg viewBox="0 0 48 30" role="img" aria-label="Visa"><rect width="48" height="30" rx="5" fill="#fff"/><text x="24" y="20" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" font-style="italic" fill="#1A1F71" letter-spacing=".5">VISA</text></svg><svg viewBox="0 0 48 30" role="img" aria-label="Mastercard"><rect width="48" height="30" rx="5" fill="#fff"/><circle cx="19.5" cy="15" r="8.5" fill="#EB001B"/><circle cx="28.5" cy="15" r="8.5" fill="#F79E1B"/><path d="M24 7.8a8.5 8.5 0 0 1 0 14.4a8.5 8.5 0 0 1 0-14.4z" fill="#FF5F00"/></svg><svg viewBox="0 0 48 30" role="img" aria-label="American Express"><rect width="48" height="30" rx="5" fill="#016FD0"/><text x="24" y="19.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" fill="#fff" letter-spacing=".4">AMEX</text></svg></span></li>
         </ul>
       </div>
     </div>

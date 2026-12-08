@@ -195,7 +195,7 @@ export function renderHomeF(site: Site, noindex: boolean) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/site.css?v=14">
+<link rel="stylesheet" href="/site.css?v=15">
 ${themeStyle(st)}
 <style>${homeFCss}</style>
 ${headLinks(enUrl, esUrl, l, noindex)}
@@ -294,7 +294,7 @@ ${reviews}
 
 ${footer(site)}
 
-${menuScript(site)}<script src="/site.js?v=12"></script>
+${menuScript(site)}<script src="/site.js?v=12"></script><script>ANGIE.lang()</script>
 <script>${HOME_JS}</script>
 </body>
 </html>`

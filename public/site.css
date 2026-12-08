@@ -118,3 +118,6 @@ html.ct-open{overflow:hidden}
 @media(min-width:901px) and (max-width:1100px){.mega{width:min(720px,88vw);grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.mega ul{grid-auto-flow:row}}
 .mega .side .sc{font-size:30px;white-space:nowrap}
+
+.paycards{display:flex;gap:8px;margin-top:10px}.paycards svg{display:block;width:48px;height:30px;border-radius:5px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.foot.gut{padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
