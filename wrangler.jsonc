@@ -17,6 +17,8 @@
       "invocation_logs": true,
     },
   },
+  "workers_dev": true,
+  "preview_urls": true,
   "routes": [
     { "pattern": "angiewhittemore.com/*", "zone_name": "angiewhittemore.com" },
     { "pattern": "www.angiewhittemore.com/*", "zone_name": "angiewhittemore.com" },

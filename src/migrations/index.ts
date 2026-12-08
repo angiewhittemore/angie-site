@@ -1,3 +1,4 @@
+import * as migration_20261208_020000_allow_google from './20261208_020000_allow_google';
 import * as migration_20260918_151419_initial from './20260918_151419_initial';
 import * as migration_20261207_040417_content_model from './20261207_040417_content_model';
 import * as migration_20261207_041000_seed_content from './20261207_041000_seed_content';
@@ -149,5 +150,10 @@ export const migrations = [
     up: migration_20261208_011000_seo_copy.up,
     down: migration_20261208_011000_seo_copy.down,
     name: '20261208_011000_seo_copy'
+  },
+  {
+    up: migration_20261208_020000_allow_google.up,
+    down: migration_20261208_020000_allow_google.down,
+    name: '20261208_020000_allow_google',
   },
 ];
