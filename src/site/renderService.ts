@@ -53,7 +53,7 @@ const igSection = (l: 'en' | 'es') => {
     l === 'es'
       ? { k: 'Cuentas que manejo', h: 'Las redes que manejo <em>ahora mismo.</em>', p: 'Reels, galerías y gráficos para hoteles, restaurantes, bienes raíces y la cuenta oficial de turismo de Bocas del Toro.', reel: 'Reel', gal: 'Galería', gfx: 'Gráfico' }
       : { k: 'Accounts I run', h: 'Feeds I manage <em>right now.</em>', p: 'Reels, galleries and graphics for hotels, restaurants, real estate and the official tourism account of Bocas del Toro.', reel: 'Reel', gal: 'Gallery', gfx: 'Graphic' }
-  const reel = `<a class="ph p1" href="https://www.instagram.com/vibebocasdeltoro/" rel="noopener" data-d="1.4"><span class="scr reel"><video src="/social/vibe-reel.mp4" poster="/social/vibe-reel.webp" width="484" height="864" muted loop playsinline preload="metadata"></video><span class="bar"><i></i></span><span class="ov">${head('vibebocasdeltoro')}<small>${l === 'es' ? 'Música en vivo cada fin de semana' : 'Live music every weekend'}</small></span>${ICO}</span></a>`
+  const reel = `<a class="ph p1" href="https://www.instagram.com/vibebocasdeltoro/" rel="noopener" data-d="1.4"><span class="scr reel"><video src="/social/vibe-reel.mp4" poster="/social/vibe-reel.webp" width="484" height="864" muted loop playsinline preload="none"></video><span class="bar"><i></i></span><span class="ov">${head('vibebocasdeltoro')}<small>${l === 'es' ? 'Música en vivo cada fin de semana' : 'Live music every weekend'}</small></span>${ICO}</span></a>`
   const shot = (h: string, f: string, d: string, beat = false) => `<a class="ph ${beat ? 'p3' : 'p2'}" href="https://www.instagram.com/${h}/" rel="noopener" data-d="${d}"><span class="scr shot"${beat ? ' data-beat="5200"' : ''}><img src="/social/${f}" alt="" width="746" height="1352" loading="lazy">${beat ? '<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>' : ''}</span></a>`
   const gal = shot('visit_bocasdeltoro', 'visit-post.webp', '0.8')
   const gfx = shot('bocasbestpropertyinter', 'bbpi-post.webp', '2', true)
@@ -104,7 +104,7 @@ export function renderService(site: Site, s: Doc, noindex: boolean) {
         return `<a class="shot" href="${esc(p.url)}"><span class="frame"><img src="${esc(src)}" alt="${T.homeOf} ${esc(host)}" loading="lazy"></span><b>${esc(p.name)}</b><small>${esc(host)}</small></a>`
       })
       .join('')
-    proof = `<section class="proof gut"><div class="wrap"><div class="ph"><p class="kicker">${T.prK}</p><h2>${T.prH}</h2></div><div class="shots">${shots}</div></div></section>`
+    proof = `<section class="proof gut"><div class="wrap"><div class="prh"><p class="kicker">${T.prK}</p><h2>${T.prH}</h2></div><div class="shots">${shots}</div></div></section>`
   }
   const priceCta =
     s.slug === 'travel-marketing'
@@ -173,9 +173,8 @@ ${headLinks(enUrl, esUrl, l, noindex, site.settings.gaId)}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(metaDesc)}">
 <meta property="og:url" content="${url}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/site.css?v=15">
+<link rel="preload" href="/fonts/SchibstedGrotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=16">
 <style>${serviceCss}</style>
 ${themeStyle(st)}
 <script type="application/ld+json">${jsonScript(ld)}</script>

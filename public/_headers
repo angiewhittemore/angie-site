@@ -1,2 +1,18 @@
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
+/fonts/*
+  Cache-Control: public,max-age=31536000,immutable
+/site.css
+  Cache-Control: public,max-age=31536000,immutable
+/site.js
+  Cache-Control: public,max-age=31536000,immutable
+/social/*
+  Cache-Control: public,max-age=2592000
+/*.jpg
+  Cache-Control: public,max-age=2592000
+/*.webp
+  Cache-Control: public,max-age=2592000
+/*.png
+  Cache-Control: public,max-age=604800
+/favicon.*
+  Cache-Control: public,max-age=604800

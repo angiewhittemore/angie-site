@@ -107,7 +107,7 @@ export function renderHomeF(site: Site, noindex: boolean) {
   const shots = P.map((p, i) => {
     const up = p.screenshot && typeof p.screenshot === 'object' ? p.screenshot : null
     const src = mediaUrl(up) || p.image || ''
-    return `<img src="${esc(src)}" alt="${u.shotAlt} ${esc(host(p.url))}" width="${up?.width || 898}" height="${up?.height || 1300}"${i ? ' loading="lazy"' : ' data-on'}>`
+    return `<img src="${esc(src)}" alt="${u.shotAlt} ${esc(host(p.url))}" width="${up?.width || 898}" height="${up?.height || 1300}"${i ? '' : ' data-on'} loading="lazy" decoding="async">`
   }).join('')
   const wlist = P.map(
     (p, i) =>
@@ -192,10 +192,8 @@ export function renderHomeF(site: Site, noindex: boolean) {
 <meta property="og:locale" content="${l === 'es' ? 'es_PA' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/Helvena-Black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/site.css?v=15">
+<link rel="preload" href="/fonts/SchibstedGrotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=16">
 ${themeStyle(st)}
 <style>${homeFCss}</style>
 ${headLinks(enUrl, esUrl, l, noindex, site.settings.gaId)}
