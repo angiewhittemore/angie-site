@@ -123,13 +123,15 @@ export function footer(site: Site) {
 </footer>`
 }
 
-export function headLinks(enUrl: string, esUrl: string, l: Locale, noindex: boolean) {
+export function headLinks(enUrl: string, esUrl: string, l: Locale, noindex: boolean, gaId?: unknown) {
+  const ga = !noindex && typeof gaId === 'string' && /^G-[A-Z0-9]+$/.test(gaId.trim()) ? gaId.trim() : ''
   return [
     `<link rel="canonical" href="${SITE}${l === 'es' ? esUrl : enUrl}">`,
     `<link rel="alternate" hreflang="en" href="${SITE}${enUrl}">`,
     `<link rel="alternate" hreflang="es" href="${SITE}${esUrl}">`,
     `<link rel="alternate" hreflang="x-default" href="${SITE}${enUrl}">`,
     noindex ? '<meta name="robots" content="noindex, nofollow">' : '',
+    ga ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga}')</script>` : '',
   ].join('\n')
 }
 

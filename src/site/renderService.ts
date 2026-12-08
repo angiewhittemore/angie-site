@@ -159,7 +159,7 @@ export function renderService(site: Site, s: Doc, noindex: boolean) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(metaDesc)}">
-${headLinks(enUrl, esUrl, l, noindex)}
+${headLinks(enUrl, esUrl, l, noindex, site.settings.gaId)}
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">

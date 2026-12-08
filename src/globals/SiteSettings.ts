@@ -68,6 +68,7 @@ export const SiteSettings: GlobalConfig = {
               defaultValue: false,
               admin: { description: 'Leave off until the site is live at angiewhittemore.com. Preview addresses are always hidden from Google.' },
             },
+            { name: 'gaId', label: 'Google Analytics ID', type: 'text', admin: { description: 'Starts with G-. Only counts visits on angiewhittemore.com once Google is allowed above, never on the preview.' } },
             { name: 'seoTitle', label: 'Homepage title', type: 'text', localized: true },
             { name: 'seoDescription', label: 'Homepage description', type: 'textarea', localized: true },
           ],

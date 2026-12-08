@@ -792,6 +792,10 @@ export interface SiteSetting {
    * Leave off until the site is live at angiewhittemore.com. Preview addresses are always hidden from Google.
    */
   allowIndexing?: boolean | null;
+  /**
+   * Starts with G-. Only counts visits on angiewhittemore.com once Google is allowed above, never on the preview.
+   */
+  gaId?: string | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
   updatedAt?: string | null;
@@ -923,6 +927,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   linkedin?: T;
   x?: T;
   allowIndexing?: T;
+  gaId?: T;
   seoTitle?: T;
   seoDescription?: T;
   updatedAt?: T;

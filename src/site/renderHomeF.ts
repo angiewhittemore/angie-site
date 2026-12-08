@@ -198,7 +198,7 @@ export function renderHomeF(site: Site, noindex: boolean) {
 <link rel="stylesheet" href="/site.css?v=15">
 ${themeStyle(st)}
 <style>${homeFCss}</style>
-${headLinks(enUrl, esUrl, l, noindex)}
+${headLinks(enUrl, esUrl, l, noindex, site.settings.gaId)}
 <script type="application/ld+json">${jsonScript(ld)}</script>
 </head>
 <body class="f" data-base="/">
